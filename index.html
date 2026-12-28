@@ -66,7 +66,17 @@ button.lt{background:#d9dcd6;color:#1b2224;border-color:#f2f2ee}
 .pillg{display:grid;grid-template-columns:auto repeat(5,38px);gap:5px 6px;align-items:center;justify-content:center;margin:6px 0}
 .pillg b{font-size:12px;color:#e8d8b0;white-space:nowrap}
 .pillg .qs.on{outline:2px solid #ffd76a;outline-offset:1px}
-#pillBtn{font-size:11px;padding:0 6px;height:26px;align-self:center}
+.slot.con{overflow:hidden}.slot.con .pill{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;pointer-events:none}
+.slot.con::after{content:'';position:absolute;inset:0;background:url(ui/v4/S2_frame.png) center/100% 100% no-repeat;z-index:1;pointer-events:none}
+.slot.con small{position:absolute;right:4px;bottom:1px;font-size:13px;z-index:3;color:#fff}
+.qput{display:flex;gap:14px;justify-content:center;margin:12px 0}.qput button{padding:6px}.qput .qs{display:grid;width:48px;height:48px}.qput .qs .pill{width:44px;height:44px}
+.conw{text-align:center}.conw>.slot{width:60px;margin:0 auto 6px}.cond{margin:8px 0 12px;padding:12px 8px;background:#0006;border:1px solid #4a5456;line-height:1.7}
+.conb{display:grid;grid-template-columns:1fr 1fr;gap:8px}.conb button{min-height:46px;font-size:15px}
+.dollBox{position:relative}.belt{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:8px;z-index:4}.belt .qs{width:42px;height:42px}.belt .qs .pill{width:38px;height:38px}.belt div.qs{opacity:.75}
+.wxb{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:2px 8px;font-size:13px}
+.wxs{display:block;width:100%;max-width:215px;margin:2px auto 0}.wxs text{font-family:inherit}
+.pop .dbox:has(.wxw)>#popb{overflow:auto;min-height:0}.wxt h5{margin:7px 0 1px;font-size:14px;font-weight:400}.wxt p{margin:0;font-size:13px;line-height:1.5}
+.land .wxc{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:center}.land .pop .dbox:has(.wxw){max-width:680px}
 #actBar{position:absolute;left:230px;bottom:262px;display:flex;gap:6px;z-index:5}
 #actBar button{width:46px;height:42px;padding:0;border:0;background:none;box-shadow:none;filter:drop-shadow(0 0 4px #6cc6ffaa) drop-shadow(0 2px 2px #000c);animation:actIn .18s ease-out}
 #actBar button img{width:46px;height:42px;display:block;pointer-events:none}
@@ -397,7 +407,6 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .land #nav{left:auto;right:8px;top:176px;bottom:auto;width:58px;height:auto;grid-template-columns:1fr;gap:0;padding:4px 2px;background:#0b1413b0;border:1px solid #c8994f88;border-radius:6px}
 .land #nav button{height:47px;min-height:0;gap:0;line-height:13px}
 .land #nav button .ic{width:32px;height:32px}
-.land #pillBtn{white-space:nowrap;padding:0 8px;height:34px;flex:none}
 .land .pg button{margin:0}
 .land .panel{inset:12px auto 12px 50%;transform:translateX(-50%);width:760px;max-width:calc(100% - 24px);box-shadow:0 0 0 2px #c8994f,0 0 0 4px #2a1406,0 8px 40px #000c}
 .land .ptabs{padding-top:8px}
@@ -547,7 +556,7 @@ window.addEventListener('load',()=>{docOk=true;up()});setTimeout(function hard()
   <div class="svTip" id="svTip" role="status"><i></i><span>儲存中…</span></div>
   <div id="sbar">
     <div id="autoTip" role="status"><b>這是自動戰鬥</b><br>按一下，角色就會自己找妖獸打。</div>
-    <div class="row1"><button class="qs" id="qsHp" aria-label="服用回春丹"></button><button class="qs" id="qsMp" aria-label="服用回靈丹"></button><button id="pillBtn" class="sh" aria-label="選擇快捷鍵丹藥">丹藥</button><button id="autoBtn" class="sh">自動</button></div>
+    <div class="row1"><button class="qs" id="qsHp" aria-label="服用回春丹"></button><button class="qs" id="qsMp" aria-label="服用回靈丹"></button><button class="qs" id="qsEx" aria-label="使用自由格的消耗品"></button><button id="autoBtn" class="sh">自動</button></div>
     <div class="row2"><div id="slots"></div><div class="pg"><button id="pgUp" aria-label="上一頁技能">▲</button><b id="pgN" class="sh">1</b><button id="pgDn" aria-label="下一頁技能">▼</button></div></div>
   </div>
   <nav id="nav"></nav>
@@ -1044,9 +1053,9 @@ const __NTALK={
   '雜貨商':{hi:'丹藥雜物應有盡有，價錢公道，童叟無欺！',top:[['最近生意','竹林的妖獸多了，回血藥賣得特別快。']]},
   '煉丹':{hi:'丹爐的火候正好。拿低級的丹藥來，我替你煉成高一級的。',top:[['煉丹之道','境界不夠，煉不了太高級的丹藥。元嬰期能煉 2 級，煉虛期能煉 3 級。']]},
   '煉器':{hi:'試玩版不開放煉器，等正式版再來找我吧。',top:[['好兵器','頭目身上有專屬的裝備，多挑戰幾次，總會等到。']]}};
-const __POT=['flask_red_1','flask_blue_1','pill_red_1','pill_blue_1'];
+const __POT=['tp_home','flask_red_1','flask_blue_1','pill_red_1','pill_blue_1'];
 const __BOXN=48;
-function __npcGrid(arr,n,tag,selId){let s='';for(let i=0;i<n;i++){const it=arr[i];if(!it){s+='<div class="slot"></div>';continue}
+function __npcGrid(arr,n,tag,selId){let s=arr===S.bag?conCells():'';for(let i=0;i<Math.max(n,arr===S.bag?arr.length:0);i++){const it=arr[i];if(!it){s+='<div class="slot"></div>';continue}
   s+=`<button class="slot" data-nx="${tag}:${it.id}" data-r="${it.rar}" style="border-color:${RAR[it.rar].c}${selId===it.id?';outline:2px solid #fff':''}" aria-label="${esc(it.name)}">${itemIcon(it)}</button>`}return `<div class="nwell"><div class="bag">${s}</div></div>`}
 /* 儲物箱：平常點裝備看數值；按下「存取模式」後，點到的裝備直接存入／取出 */
 let __boxMove=false;
@@ -1059,13 +1068,13 @@ function sellLowAsk(){const L=lowGear();if(!L.length){toast('沒有可以賣的�
   pop(`<div class="big">賣出 ${L.length} 件低階裝備？</div><p>可以得到 <b class="gold">${fmt(L.reduce((a,it)=>a+sellVal(it),0))} 靈石</b>。</p><p class="note">只賣普通和稀有。比身上更好的裝備，還有開局送的兵器會留著。</p><div class="row"><button class="pri" data-nx="sellLowGo">全部賣出</button><button data-act="closePop">取消</button></div>`)}
 function __npcDlg(k){const n=__npcCur||{name:''},a=k.slice(4);S.box=S.box||[];
   if(a==='box')return['儲物箱',`<div class="nhd"><span>儲物箱 (${S.box.length}/${__BOXN})</span><button class="${__boxMove?'pri':'lt'}" data-nx="boxMode">存取模式：${__boxMove?'開':'關'}</button></div><p class="note" style="margin:0 0 6px">${__boxMove?'點背包的裝備會存入，點儲物箱的裝備會取出。':'點裝備可以看數值。要存入或取出，先打開存取模式。'}</p>${__npcGrid(S.box,__BOXN,'out')}
-    <div class="nhd" style="margin-top:10px"><span>背包 (${S.bag.length}/${bagN()})</span></div>${__npcGrid(S.bag,bagN(),'in')}`,'儲物箱的東西不會被自動出售'];
+    <div class="nhd" style="margin-top:10px"><span>背包 (${bagUsed()}/${bagN()})</span></div>${__npcGrid(S.bag,gearN(),'in')}`,'儲物箱的東西不會被自動出售'];
   if(a==='shop'){const it=__npcSel&&S.bag.find(x=>x.id===__npcSel);
     return['道具買賣',`<div class="nhd"><span>購買</span><span class="gold">靈石 ${fmt(S.stones)}</span></div>
-    <div class="lst">${__POT.map(id=>{const p=potParse(id),pr=POT_PRICE[p.lv];return `<div><span class="npot">${pillImg(p.c,p.lv,p.set)}<span>${potName(id)}<br><span class="note">持有 ${S.pot[id]||0}・每顆 ${pr} 靈石</span></span></span><span><button class="lt" data-nx="buy:${id}:1">×1</button><button class="lt" data-nx="buy:${id}:10">×10</button></span></div>`}).join('')}</div>
+    <div class="lst">${__POT.map(id=>{const pr=conPrice(id);return `<div><span class="npot">${conImg(id)}<span>${potName(id)}<br><span class="note">持有 ${S.pot[id]||0}・每${id===TALI?'張':'顆'} ${pr} 靈石</span></span></span><span><button class="lt" data-nx="buy:${id}:1">×1</button><button class="lt" data-nx="buy:${id}:10">×10</button></span></div>`}).join('')}</div>
     <div class="nhd" style="margin-top:10px"><span>出售</span><button class="lt" data-nx="sellLow">一鍵賣出低階裝備</button></div>
     <div class="nsell">${it?`<span style="color:${RAR[it.rar].c}">${esc(it.name)}</span><span><span class="gold">${fmt(sellVal(it))} 靈石</span> <button data-nx="sell:${it.id}">出售</button></span>`:'<span class="note">點下面的背包物品，可以單件出售</span>'}</div>
-    ${__npcGrid(S.bag,bagN(),'pick',__npcSel)}`,''];}
+    ${__npcGrid(S.bag,gearN(),'pick',__npcSel)}`,''];}
   if(a==='talk'){const d=__NTALK[n.name]||{hi:'……',top:[]};const tp=__npcTopic!=null&&d.top[__npcTopic];
     return[n.name,`<div class="nspk"><div class="npor" style="background-image:url('${n.img?n.img.src:''}'),linear-gradient(#35584c,#15231f)"><b>${esc(n.name)}</b></div><div class="ntalk">${esc(tp?tp[1]:d.hi)}</div></div>
     ${n.name==='掌門'?`<div style="margin-top:10px">${bqCard('<div class="row"><button class="pri" data-act="bqAcc">接任務</button></div>')}${dkCard(true)}</div>`:''}
@@ -1078,8 +1087,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nx]');if(!
   else if(c==='sellLow'){sellLowAsk();return}
   else if(c==='sellLowGo'){const L=lowGear(),st=S.stones;L.forEach(sell);__npcSel=null;closePop();toast(`賣出 ${L.length} 件，獲得 ${fmt(S.stones-st)} 靈石`);save()}
   else if(c==='in'){const it=S.bag.find(x=>x.id===+v);if(!it)return;if(!__boxMove&&w!=='go'){__boxInfo(it,false);return}if(w==='go')closePop();if(S.box.length>=__BOXN){toast('儲物箱已滿');return}S.bag=S.bag.filter(x=>x!==it);S.box.push(it)}
-  else if(c==='out'){const it=S.box.find(x=>x.id===+v);if(!it)return;if(!__boxMove&&w!=='go'){__boxInfo(it,true);return}if(w==='go')closePop();if(S.bag.length>=bagN()){toast('背包已滿');return}S.box=S.box.filter(x=>x!==it);S.bag.push(it)}
-  else if(c==='buy'){if(!__POT.includes(v))return;const q=w==='10'?10:1,cost=POT_PRICE[potParse(v).lv]*q;if(S.stones<cost){toast('靈石不足');return}S.stones-=cost;potAdd(v,q);toast('購買 '+potName(v)+' ×'+q)}
+  else if(c==='out'){const it=S.box.find(x=>x.id===+v);if(!it)return;if(!__boxMove&&w!=='go'){__boxInfo(it,true);return}if(w==='go')closePop();if(S.bag.length>=gearN()){toast('背包已滿');return}S.box=S.box.filter(x=>x!==it);S.bag.push(it)}
+  else if(c==='buy'){if(!__POT.includes(v))return;const q=w==='10'?10:1,cost=conPrice(v)*q;if(S.stones<cost){toast('靈石不足');return}S.stones-=cost;potAdd(v,q);toast('購買 '+potName(v)+' ×'+q)}
   else if(c==='alch')alchGo(v,w);
   else if(c==='pick')__npcSel=__npcSel===+v?null:+v;
   else if(c==='sell'){const it=S.bag.find(x=>x.id===+v);if(it){toast('出售 '+it.name+'，獲得 '+fmt(sellVal(it))+' 靈石');sell(it)}__npcSel=null}
@@ -1215,7 +1224,7 @@ function __goMap(name,fn){
   setTimeout(show,250);im.forEach(watch);__snd.prep(name).then(one,one)}
 function __enterSub(name,from){if(!__SUB[name]){const m=genMap(102);m.sub=name;__SUB[name]=m}const __g=__SUB[name];if(__g.load)__g.load();if(name==='竹林1')__SUB['竹林2'].load();if(name==='竹林2')__SUB['遺跡1'].load();if(name==='遺跡1')__SUB['遺跡2'].load();if(name==='遺跡2')__SUB['遺跡3'].load();if(name==='柳樹林1')__SUB['柳樹林2'].load();if(name==='柳樹林2')__SUB['櫻花林1'].load();if(name==='櫻花林1')__SUB['櫻花林2'].load();
   MAP=__SUB[name];W.mons=[];W.drops=[];W.proj=[];W.zones=[];W.bossT=0;placePlayer();W.__from=from;for(let k=0;k<40;k++)spawnMon();dirty.ui=1;toast('進入 '+name+(__g.gimg?'':'（暫用隨機地圖，正式地圖製作中）'))}
-function __backSect(){if(MAP.up){const a=MAP.upAt;__enterSub(MAP.up,'竹林1');pl.x=a[0]*T;pl.y=a[1]*T;return}const from=MAP.sub;MAP=MAPS[S.area=0];W.mons=[];W.drops=[];W.proj=[];W.zones=[];W.bossT=0;placePlayer();
+function __backSect(){if(MAP.up){const a=MAP.upAt;__enterSub(MAP.up,'竹林1');pl.x=a[0]*T;pl.y=a[1]*T;return}const from=MAP.sub;MAP=MAPS[S.area=0];W.mons=[];W.drops=[];W.proj=[];W.zones=[];W.bossT=0;placePlayer();autoStop('回到宗門');
   if(from&&MAP.exits){const e=MAP.exits.find(e=>(e.x0===0)===(from==='柳樹林1'));if(e){pl.x=e.bx*T;pl.y=e.by*T}}for(let k=0;k<40;k++)spawnMon();dirty.ui=1;toast('回到 宗門')}
 function __updAct(){const L=[];for(const p of __pts()){const r=(p.rx||30)+26,d=Math.hypot(p.x-pl.x,(p.y-pl.y)*((p.rx||30)/(p.ry||12))*.6);if(d<r)L.push([d,p])}L.sort((a,b)=>a[0]-b[0]);__near=L.map(a=>a[1]);const b=$('actBar');if(!b)return;const tx=__near.map(p=>p.k+p.label).join('|');if(tx!==__actTxt){__actTxt=tx;b.innerHTML=__near.map((p,i)=>`<button data-i="${i}" aria-label="${p.label}" title="${p.label}"><img src="ui/act_${__ACTICON[p.icon||p.k]||'talk'}.png" alt=""></button>`).join('')}}
 function __doAct(p){if(!p)return;if(p.k==='tp'||p.npc)__snd('open');if(p.k==='tp')openDlg('tp');else if(p.k==='go'){__snd('walk_map');__goMap(p.to,()=>__enterSub(p.to,p.to))}else if(p.k==='lock')toast(p.msg);else if(p.k==='summon')__wzStart();else if(p.k==='back'){__snd('walk_map');__goMap(MAP.up||'宗門',__backSect)}else if(p.npc)__npcOpen(p)}
@@ -1357,7 +1366,7 @@ function genItem(lvl,rar,t,opt){opt=opt||{};
   if(rar===3)return genSet(opt.set,opt.pc);if(rar===4)return genUniq(opt.uq);
   t=t||pick(DROPT);const it={id:S.uid++,v3:1,t,rar,lvl:Math.max(0,lvl)};if(t==='weapon')it.wk=opt.wk||pick(OPEN_BODY);
   const mm=pick(SLOT_MAIN[t]);it.main=[mm[0],rndv(mm[1],mm[2])];it.aff=rollAff(t,it.wk,rar+1,rar===2);
-  const k=eqKey(it),L=EQDB[k];it.ic=Math.random()<.5?0:1;it.name=L?L[rar][it.ic]:ITEMT[t].n;return it}
+  const k=eqKey(it),L=EQDB[k];it.ic=Math.random()<.5?0:1;if(t==='fabao'&&rar===0&&!it.ic)it.ic=2;it.name=L?L[rar][it.ic]:ITEMT[t].n;return it}
 function genSet(id,pi){id=id||pick(Object.keys(SETS));const st=SETS[id];if(pi==null)pi=Math.floor(Math.random()*st.pc.length);const t=st.pc[pi];
   const it={id:S.uid++,v3:1,t,rar:3,lvl:0,set:id,pc:pi};if(t==='weapon')it.wk=st.wk;const mm=pick(SLOT_MAIN[t]);it.main=[mm[0],mm[2]];it.aff=st.aff.map(a=>a.slice());
   it.name=st.n.slice(0,2)+(t==='weapon'?SETSUF[st.wk]:t==='fabao'?(id==='cy'?'玉佩':'鐘'):SETSUF[t]);if(id==='sx')it.ic=st.pcIc[pi];return it}
@@ -1379,13 +1388,13 @@ const slotsFor=t=>SLOTS.filter(s=>s[1]===t).map(s=>s[0]);
 function bestSlot(it){const ks=slotsFor(it.t);let k=ks.find(x=>!S.eq[x]);if(!k)k=ks.reduce((a,b)=>itemScore(S.eq[a])<=itemScore(S.eq[b])?a:b);return k}
 function isUp(it){if(!canWear(it))return false;if(it.t==='weapon'&&S.eq.weapon&&wkOf(it)!==wkOf(S.eq.weapon))return false;const k=bestSlot(it);return !S.eq[k]||itemScore(it)>itemScore(S.eq[k])*1.0001}
 function equip(it){if(!canWear(it)){const r=reqOf(it);toast(r.L>S.L?`需要等級 ${r.L+1}`:`需要${ATTR[r.k].n} ${r.v}`);return}const k=bestSlot(it),old=S.eq[k];S.bag=S.bag.filter(x=>x.id!==it.id);S.eq[k]=it;if(old){if(S.bag.length>=bagN()&&old.t!=='weapon'){S.stones+=sellVal(old);S.st.sold++}else S.bag.push(old)}recalc();dirty.ui=1}
-function unequip(k){if(S.eq[k]&&S.bag.length<bagN()){S.bag.push(S.eq[k]);S.eq[k]=null;recalc();dirty.ui=1}}
+function unequip(k){if(S.eq[k]&&S.bag.length<gearN()){S.bag.push(S.eq[k]);S.eq[k]=null;recalc();dirty.ui=1}}
 function sell(it){S.bag=S.bag.filter(x=>x.id!==it.id);S.stones+=sellVal(it);S.st.sold++;dayAdd('sell');dirty.ui=1}
 function gainItem(it){eqCollect(it);
   S.st.maxRar=Math.max(S.st.maxRar,it.rar);if(it.rar>=2)dayAdd('rare');
   if(S.autoEquip&&isUp(it)){S.bag.push(it);equip(it);if(it.rar>=2)toast('穿戴 '+RAR[it.rar].n+'·'+it.name);return}
   if(it.rar<S.sellBelow){S.stones+=sellVal(it);return}
-  if(S.bag.length>=bagN()){const low=S.bag.reduce((a,b)=>itemScore(a)<itemScore(b)?a:b);if(itemScore(low)<itemScore(it))sell(low);else{S.stones+=sellVal(it);return}}
+  if(S.bag.length>=gearN()){const low=S.bag.reduce((a,b)=>itemScore(a)<itemScore(b)?a:b);if(itemScore(low)<itemScore(it))sell(low);else{S.stones+=sellVal(it);return}}
   S.bag.push(it);dirty.ui=1;if(it.rar>=3)toast('獲得 '+RAR[it.rar].n+'·'+it.name);
 }
 function dayAdd(k,n){checkDay();S.daily.c[k]=(S.daily.c[k]||0)+(n||1)}
@@ -1399,6 +1408,8 @@ const SWPOS=[[0,0],[-8,-1],[9,1],[-18,-2],[17,2],[-27,-3],[25,3]].map(([x,k])=>[
 function joyVec(){let dx=joy.x-joy.sx,dy=joy.y-joy.sy;const l=Math.hypot(dx,dy);if(l<1)return{x:0,y:0,m:0};const m=Math.min(1,l/JR);return{x:dx/l*m,y:dy/l*m,m}}
 const DEATH_XP=.001;
 function deathLoss(){const x=Math.min(S.exp,expNeed(S.L)*DEATH_XP);if(x>0){S.exp-=x;float(pl.x,pl.y-78,'修為 -'+fmt(x),'#ff9a7a')}}
+/* 重傷復活、回到宗門時，自動戰鬥停下來，等玩家自己再打開 */
+function autoStop(why){if(!S.auto)return;S.auto=false;pwA=false;W.manual=null;W.target=null;tipOff=false;renderSlots();toast(why+'，自動戰鬥已停止')}
 function placePlayer(){__snd.leave();pl.x=MAP.camp.x*T+T/2;pl.y=MAP.camp.y*T+T/2+T;W.path=null;W.target=null;W.manual=null}
 function monStats(M,boss,el){const hits=3+2*(M%3),hm=boss?3:el?3:1,am=boss?1.5:el?1.3:1,hp=stdAtk(M)*hits*hm;return{hp,max:hp,atk:stdHp(M)/12*am,matk:stdHp(M)/12*am,mp:stdMp(M)*hm,mpMax:stdMp(M)*hm,def:stdDef(M)*(boss?1.3:1),mdef:stdDef(M)*(boss?1.3:1),acc:stdAcc(M),eva:stdEva(M)}}
 let mid=1;
@@ -1560,7 +1571,7 @@ function spawnMon(){
   if(M<3){const k=[.6,.75,.9][M];m.atk*=k;m.matk*=k}/* 開局讓新玩家有時間拿裝備 */
   __unstick(m);W.mons.push(m);return m;
 }
-function enterArea(i){S.area=i;MAP=MAPS[i];W.mons=[];W.drops=[];W.proj=[];W.zones=[];W.bossT=0;placePlayer();for(let k=0;k<40;k++)spawnMon();dirty.ui=1;toast('進入 '+AREAS[i].n)}
+function enterArea(i){S.area=i;MAP=MAPS[i];W.mons=[];W.drops=[];W.proj=[];W.zones=[];W.bossT=0;placePlayer();for(let k=0;k<40;k++)spawnMon();dirty.ui=1;toast('進入 '+AREAS[i].n);if(i===0)autoStop('回到宗門')}
 const elMult=(a,d)=>KE[a]===d?P.counter:KE[d]===a?.7:1;
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 function parts(x,y,c,n,sp,life,sz,up){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.4+Math.random()*.8);W.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(up||0),t:0,life:life*(.6+Math.random()*.6),c,s:sz||2})}if(W.parts.length>400)W.parts.splice(0,W.parts.length-400)}
@@ -1739,12 +1750,12 @@ function step(dt){
   for(const q of W.parts){q.t+=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vx*=.92;q.vy*=.92}W.parts=W.parts.filter(q=>q.t<q.life);
   for(const z of W.zones){z.t-=dt;z.tick+=dt;if(z.tick>=.5){z.tick=0;for(const m of W.mons)if(!m.dying&&dist(m,z)<=44)hitMon(m,z.mult,'#cfefff',z.sid)}}
   W.zones=W.zones.filter(z=>z.t>0);
-  if(W.dead>0){W.dead-=dt;if(W.dead<=0){W.dead=0;recalc();S.hp=P.hp;S.mp=P.mp;placePlayer()}}
+  if(W.dead>0){W.dead-=dt;if(W.dead<=0){W.dead=0;recalc();S.hp=P.hp;S.mp=P.mp;placePlayer();autoStop('重傷復活')}}
   else{
     S.mp=Math.min(P.mp,S.mp+(P.mp*P.mpr+P.mpf)*dt);S.hp=Math.min(P.hp,S.hp+P.hpr*dt);if(W.inv>0)W.inv-=dt;
     const fighting=W.mons.some(m=>m.aggro&&!m.dying&&dist(m,pl)<T*4);
     if(!fighting)S.hp=Math.min(P.hp,S.hp+P.hp*.06*dt);
-    if(S.hp<P.hp*S.potHp/100)usePot('hp');if(S.mp<P.mp*S.potMp/100)usePot('mp');
+    if(S.hp<P.hp*S.potHp/100)autoPot('hp');if(S.mp<P.mp*S.potMp/100)autoPot('mp');
     // 鍵盤移動
     const kx=(W.keys.ArrowRight||W.keys.d?1:0)-(W.keys.ArrowLeft||W.keys.a?1:0),ky=(W.keys.ArrowDown||W.keys.s?1:0)-(W.keys.ArrowUp||W.keys.w?1:0);
     const jv=joy.moved?joyVec():null;
@@ -1894,6 +1905,7 @@ function jadeGo(k){const c=k==='bag'?bagCost():JADE[k];closePop();if(S.jade<c)re
   else return;S.jade-=c;__snd('coin');recalc();toast('完成，仙玉 -'+c);if(panel)renderPanel();if(dlg)renderDlg();renderSlots();save()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-jade],[data-jadego]');if(!b)return;if(b.dataset.jade)jadeAsk(b.dataset.jade);else jadeGo(b.dataset.jadego)});
 /* 煉丹：同款同色 5 顆低一階＋靈石 → 高一階 1 顆。2 級要元嬰期、3 級要煉虛期（服用與購買同一限制） */
+const conPrice=id=>id===TALI?TALI_PRICE:POT_PRICE[potParse(id).lv];
 const ALCH={n:5,fee:[0,60,180]},POT_PRICE=[0,30,300,900],POT_REALM=[0,0,3,5];
 const potMax=()=>{const r=realmOf(S.L);return r>=5?3:r>=3?2:1};
 function alchView(){const mx=potMax();let h='';
@@ -1905,7 +1917,9 @@ function alchGo(id,w){const p=potParse(id),l=p.lv;if(!(l>=1&&l<=2)||l+1>potMax()
   const to=`${p.set}_${p.c}_${l+1}`;S.pot[id]-=n*ALCH.n;S.stones-=n*fee;potAdd(to,n);__snd('potion');toast(`煉成 ${potName(to)} ×${n}`);save()}
 /* 舊存檔整理：收掉沒開放的技能與兵器、舊地圖、測試速度 */
 const skOpen=k=>{const s=SKILLS[k].s;return /^el_/.test(s)?[...s.slice(3)].every(e=>OPEN_EL.includes(e)):OPEN_BODY.includes(s)};
-function finMig(){
+function finMig(){for(const it of [...S.bag,...(S.box||[]),...Object.values(S.eq)])if(it&&it.t==='fabao'&&it.rar===0&&it.ic===0&&!it.set&&!it.uq){it.ic=2;it.name=EQDB.fabao[0][2]}
+  if(S.eqc&&S.eqc['fabao:0:0']){delete S.eqc['fabao:0:0'];S.eqc['fabao:0:2']=1}
+
   const bad=it=>it&&it.t==='weapon'&&!OPEN_BODY.includes(wkOf(it));
   for(const k in S.sk)if(!skOpen(k))delete S.sk[k];S.bar=S.bar.map(k=>k&&S.sk[k]?k:null);
   S.bag=S.bag.filter(it=>!bad(it));if(S.box)S.box=S.box.filter(it=>!bad(it));if(bad(S.eq.weapon))S.eq.weapon=null;
@@ -2205,7 +2219,7 @@ function renderSlots(){
   let h='';for(let i=0;i<8;i++){const id=S.bar[S.page*8+i],sk=id&&SKILLS[id];
     h+=`<button class="sk" data-cast="${id||''}" aria-label="${sk?sk.n:'空技能格'}">${sk?icon('sk_'+id)+`<small>${skRaw(id)}</small><span class="cd" data-cd="${id}"></span>`:''}</button>`}
   $('slots').innerHTML=h;$('pgN').textContent=S.page+1;
-  potMig();$('qsHp').innerHTML=potSlotH(S.qsHp);$('qsMp').innerHTML=potSlotH(S.qsMp);
+  potMig();$('qsHp').innerHTML=potSlotH(S.qsHp);$('qsMp').innerHTML=potSlotH(S.qsMp);$('qsEx').innerHTML=potSlotH(S.qsEx);QS.forEach((q,i)=>$(q).setAttribute('aria-label','快捷鍵 '+(i+1)+(S[q]?'：使用'+potName(S[q]):'（空）')));
   $('autoBtn').classList.toggle('on',S.auto);
 }
 function setBar(id,tid,v,max,txt){$(id).style.width=Math.max(0,Math.min(100,v/max*100))+'%';if(tid)$(tid).textContent=txt}
@@ -2252,10 +2266,10 @@ function renderPanel(){
   }else if(panel==='bag'){
     tabsH='<button class="on">裝備</button>';title='背包';
     const slot=([k,t])=>{const it=S.eq[k],s=sel&&sel.w==='eq'&&sel.k===k;return `<button class="slot eq-${t}" data-eq="${k}" ${it?'data-r="'+it.rar+'"':''} style="${it?'border-color:'+RAR[it.rar].c:''}${s?';outline:2px solid #fff':''}" aria-label="${ITEMT[t].n}">${it?itemIcon(it):icon(ITEMT[t].icon).replace('class="pxi','class="pxi ghost')||'<i class="ph empty"></i>'}<span class="lb">${ITEMT[t].n}</span>${it&&!canWear(it)?'<span style="position:absolute;inset:0;background:#5a0c08b0;color:#ffd0c0;font-size:11px;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;z-index:3">屬性<br>不足</span>':''}</button>`};
-    let bag='';for(let i=0;i<bagN();i++){const it=S.bag[i];if(!it){bag+='<div class="slot"></div>';continue}const s=sel&&sel.w==='bag'&&sel.id===it.id;
+    let bag=conCells();for(let i=0;i<Math.max(gearN(),S.bag.length);i++){const it=S.bag[i];if(!it){bag+='<div class="slot"></div>';continue}const s=sel&&sel.w==='bag'&&sel.id===it.id;
       bag+=`<button class="slot" data-bag="${it.id}" data-r="${it.rar}" style="border-color:${RAR[it.rar].c}${s?';outline:2px solid #fff':''}" aria-label="${esc(it.name)}">${itemIcon(it)}${isUp(it)?'<span class="up">▲</span>':''}</button>`}
-    h=`<div class="doll"><div class="col">${SLOTS_L.map(slot).join('')}</div><div class="dollBox"><div class="dollFig"><img id="dollImg" src="${DOLL_IMG}" alt="角色立繪"></div></div><div class="col">${SLOTS_R.map(slot).join('')}</div></div>
-      <div class="row" style="justify-content:space-between"><span class="big">背包 (${S.bag.length}/${bagN()})</span><span><span class="gold">靈石 ${fmt(S.stones)}</span>　<span class="jade">仙玉 ${fmt(S.jade)}</span></span></div>
+    h=`<div class="doll"><div class="col">${SLOTS_L.map(slot).join('')}</div><div class="dollBox"><div class="dollFig"><img id="dollImg" src="${DOLL_IMG}" alt="角色立繪"></div>${beltH()}</div><div class="col">${SLOTS_R.map(slot).join('')}</div></div>
+      <div class="row" style="justify-content:space-between"><span class="big">背包 (${bagUsed()}/${bagN()})</span><span><span class="gold">靈石 ${fmt(S.stones)}</span>　<span class="jade">仙玉 ${fmt(S.jade)}</span></span></div>
       <div class="bag">${bag}</div>
       <div class="row"><button data-act="sort">整理</button><button data-act="sellLow">出售普通與稀有</button><span class="note">▲ 比身上更好</span></div>`;
   }else if(panel==='skill'){
@@ -2264,10 +2278,10 @@ function renderPanel(){
     if(cat==='body'&&!SECTS[ptab.skill])ptab.skill='sword';if(cat==='spirit'&&!/^el_/.test(ptab.skill))ptab.skill='el_'+EL[0];
     const s=ptab.skill,sc=SECTS[s]||SPS[s]||{n:'靈修·'+s.slice(3),lock:1,d:s.slice(3)+'系靈術：以五行之力施展法術'};
     h=`<div class="chips" style="margin-bottom:8px">${subs.map(([k,n])=>`<button data-ptab="skill:${k}" class="${s===k?'lt':''}" style="min-width:44px;${/^el_/.test(k)&&s!==k?'color:'+ELC[k.slice(3)]:''}">${n}${(SECTS[k]||SPS[k]||{lock:1}).lock?'<span class=\"mute\" style=\"font-size:10px\">·未開</span>':''}</button>`).join('')}</div>`;
-    if(sc.lock)h+=`<div class="cell"><p>${/^el_/.test(s)?sc.n:'體修·'+sc.n}將於正式版開放。</p><p class="note">${sc.d}</p>${/^el_/.test(s)?'<p class="note">修練規則：靈修可練一系或兩系，兩系相生時被生的一系傷害 +10%，相剋時被剋的一系傷害 −50%。可與體修同時修練。</p>':'<p class="note">修練規則：手上拿什麼兵器，才能施放該系的技能。</p>'}</div>`;
+    if(sc.lock)h+=`<div class="row" style="margin-top:0;justify-content:flex-end"><button class="wxb" data-act="wx" aria-label="五行相生相剋說明"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="3.2" r="2.6" fill="#5fbf6a"/><circle cx="17" cy="8.2" r="2.6" fill="#e5553a"/><circle cx="14.3" cy="16.4" r="2.6" fill="#b8864a"/><circle cx="5.7" cy="16.4" r="2.6" fill="#e8d48a"/><circle cx="3" cy="8.2" r="2.6" fill="#4aa3e0"/></svg>五行相生相剋</button></div><div class="cell"><p>${/^el_/.test(s)?sc.n:'體修·'+sc.n}將於正式版開放。</p><p class="note">${sc.d}</p>${/^el_/.test(s)?'<p class="note">修練規則：靈修可練一系或兩系，兩系相生時被生的一系傷害 +10%，相剋時被剋的一系傷害 −50%。可與體修同時修練。</p>':'<p class="note">修練規則：手上拿什麼兵器，才能施放該系的技能。</p>'}</div>`;
     else{const ks=Object.keys(SKILLS).filter(k=>(SKILLS[k].tab||SKILLS[k].s)===s&&skOpen(k)),free=spTotal()-spUsed(),ny=r=>24+r*104;h+=''
       const lines=ks.filter(k=>SKILLS[k].req).map(k=>{const a=SKILLS[k],r=SKILLS[a.req[0]];return `<line x1="${r.pos[0]}%" y1="${ny(r.pos[1])+56}" x2="${a.pos[0]}%" y2="${ny(a.pos[1])}" stroke="${skRaw(a.req[0])>=a.req[1]?'#c9d2cc':'#4a5456'}" stroke-width="4"/>`}).join('');
-      h+=`<div class="row" style="margin-top:0;justify-content:space-between"><span>技能點 <b class="gold">${free}</b></span></div><p class="note">${sc.d}。每升一層得 1 技能點，點技能看說明與學習。</p>${/^el_/.test(s)?`<p class="note" style="margin:2px 0">已修靈修：${elemsOf().join('、')||'無'}（最多兩系）${s!=='el_相生'?'。本系傷害 ×'+elemDmg(s.slice(3)).toFixed(1):''}</p>`:(()=>{const w=curWpn();return `<p class="${w===s?'jade':'cin'}" style="margin:2px 0">手持：${w?SECTS[w].n:'無兵器'}。${w===s?'本系技能可施放、被動生效。':'需裝備'+sc.n+'類兵器，本系技能才能施放、被動才生效。'}</p>`})()}
+      h+=`<div class="row" style="margin-top:0;justify-content:space-between"><span>技能點 <b class="gold">${free}</b></span><button class="wxb" data-act="wx" aria-label="五行相生相剋說明"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="3.2" r="2.6" fill="#5fbf6a"/><circle cx="17" cy="8.2" r="2.6" fill="#e5553a"/><circle cx="14.3" cy="16.4" r="2.6" fill="#b8864a"/><circle cx="5.7" cy="16.4" r="2.6" fill="#e8d48a"/><circle cx="3" cy="8.2" r="2.6" fill="#4aa3e0"/></svg>五行相生相剋</button></div><p class="note">${sc.d}。每升一層得 1 技能點，點技能看說明與學習。</p>${/^el_/.test(s)?`<p class="note" style="margin:2px 0">已修靈修：${elemsOf().join('、')||'無'}（最多兩系）${s!=='el_相生'?'。本系傷害 ×'+elemDmg(s.slice(3)).toFixed(1):''}</p>`:(()=>{const w=curWpn();return `<p class="${w===s?'jade':'cin'}" style="margin:2px 0">手持：${w?SECTS[w].n:'無兵器'}。${w===s?'本系技能可施放、被動生效。':'需裝備'+sc.n+'類兵器，本系技能才能施放、被動才生效。'}</p>`})()}
        <div class="tree"><svg>${lines}</svg><div style="position:absolute;left:0;width:50%;top:2px;text-align:center" class="gold">${sc.fl[0][1]}</div><div style="position:absolute;left:50%;width:50%;top:2px;text-align:center" class="gold">${sc.fl[1][1]}</div><div style="position:absolute;left:50%;top:22px;bottom:8px;border-left:1px dashed #3a4446"></div>
        ${ks.map(k=>{const a=SKILLS[k],lv=skRaw(k),lock=a.req&&skRaw(a.req[0])<a.req[1];return `<button class="node ${lv?'lv':''} ${lock?'lock':''}" data-skill="${k}" style="left:calc(${a.pos[0]}% - 28px);top:${ny(a.pos[1])}px" aria-label="${a.n}">${icon('sk_'+k)}<small class="sh">${lv}/${SKMAX}</small><em>${a.n}${a.a?'':'·被動'}</em></button>`}).join('')}</div>
        ${LAND?'</div><div class="rc">':''}<h4>技能欄（第 ${S.page+1} 頁）與自動施放條件</h4><div class="lst">${S.bar.slice(S.page*8,S.page*8+8).map((id,j)=>{const i=S.page*8+j;return `<div style="gap:8px;padding:4px 6px"><button class="slot" style="width:40px;flex:none" data-unbar="${i}" aria-label="技能欄 ${j+1}${id?'：'+SKILLS[id].n+'（點擊移除）':''}">${id?icon('sk_'+id):'<i class="ph empty"></i>'}</button><span style="width:62px;flex:none">${id?SKILLS[id].n:'<span class="mute">空</span>'}</span>${condSel(i)}</div>`}).join('')}</div>
@@ -2299,8 +2313,25 @@ function showItem(){
   const cmp=sel.w==='bag'?S.eq[bestSlot(it)]:null,rel=it.el===S.root?'同屬靈根':SHENG[it.el]===S.root?`${it.el}生${S.root}・相生`:'';
   pop(`<div style="display:flex;gap:10px;align-items:center"><div class="slot" data-r="${it.rar}" style="width:48px;border-color:${RAR[it.rar].c}">${itemIcon(it)}</div><div><div class="big" style="color:${RAR[it.rar].c}">${esc(it.name)}</div><div class="note" style="margin:0">${RAR[it.rar].n} · ${ITEMT[it.t].n}${it.t==='weapon'?'（'+SECTS[wkOf(it)].n+'）':''}${it.rar<3?' · 品級 '+((it.lvl||0)+1):''}</div></div></div>
    <div style="margin-top:8px">${statLines(it,cmp)}</div>${cmp?`<p class="note">評分括號內為與「${esc(cmp.name)}」相比</p>`:''}
-   <div class="row">${sel.w==='bag'?`<button class="pri" data-act="equip">穿戴</button><button data-act="sell">出售 ${fmt(sellVal(it))} 靈石</button>`:`<button data-act="unequip" ${S.bag.length>=bagN()?'disabled':''}>卸下</button>`}<button data-act="closePop">關閉</button></div>`);
+   <div class="row">${sel.w==='bag'?`<button class="pri" data-act="equip">穿戴</button><button data-act="sell">出售 ${fmt(sellVal(it))} 靈石</button>`:`<button data-act="unequip" ${S.bag.length>=gearN()?'disabled':''}>卸下</button>`}<button data-act="closePop">關閉</button></div>`);
 }
+/* 五行圖：外圈箭頭＝相生，裡面的星形＝相剋；數字取自 elemDmg（兩系搭配）與 spElMult（打妖獸） */
+function wxSvg(){const O=['木','火','土','金','水'],P5=O.map((_,i)=>{const a=(-90+i*72)*Math.PI/180;return[150+100*Math.cos(a),128+100*Math.sin(a)]}),R5=23;
+  const cut=(a,b,g)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[a[0]+(b[0]-a[0])*g/l,a[1]+(b[1]-a[1])*g/l]},f=n=>n.toFixed(1);
+  let h='';for(let i=0;i<5;i++){const A=P5[i],B=P5[(i+1)%5],C=P5[(i+2)%5];
+    const t0=(-90+i*72+16)*Math.PI/180,t1=(-90+(i+1)*72-19)*Math.PI/180;
+    h+=`<path d="M${f(150+100*Math.cos(t0))} ${f(128+100*Math.sin(t0))}A100 100 0 0 1 ${f(150+100*Math.cos(t1))} ${f(128+100*Math.sin(t1))}" stroke="#59d3a0" stroke-width="4" fill="none" marker-end="url(#wxg)"/>`;
+    const p=cut(A,C,R5+3),q=cut(C,A,R5+10);h+=`<path d="M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}" stroke="#e0705a" stroke-width="2.5" stroke-dasharray="6 4" fill="none" marker-end="url(#wxr)"/>`}
+  O.forEach((e,i)=>{const[x,y]=P5[i],op=OPEN_EL.includes(e);h+=`<circle cx="${f(x)}" cy="${f(y)}" r="${R5}" fill="#10191a" stroke="${ELC[e]}" stroke-width="3"/><text x="${f(x)}" y="${f(y+8)}" text-anchor="middle" font-size="22" fill="${ELC[e]}">${e}</text>`;});
+  const mk=(id,c)=>`<marker id="${id}" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="${c}"/></marker>`;
+  return `<svg class="wxs" viewBox="20 0 260 240" role="img" aria-label="五行圖：木生火、火生土、土生金、金生水、水生木；木剋土、土剋水、水剋火、火剋金、金剋木"><defs>${mk('wxg','#59d3a0')}${mk('wxr','#e0705a')}</defs>${h}</svg>`}
+function wxInfo(){const c=e=>`<span style="color:${ELC[e]}">${e}</span>`;
+  pop(`<div class="wxw"><div class="big gold" style="text-align:center">五行相生相剋</div><div class="wxc"><div>${wxSvg()}</div>
+   <div class="wxt"><h5 class="jade">相生（綠色實線）</h5><p>同時修練相生的兩系，被生的那一系傷害 <b class="jade">+10%</b>，還能學「相生」技能。</p>
+   <h5 style="color:#f08a74">相剋（紅色虛線）</h5><p>同時修練相剋的兩系，被剋的那一系傷害 <b style="color:#f08a74">−50%</b>。</p>
+   <h5 class="gold">打妖獸時</h5><p>靈修技能剋制妖獸的屬性，傷害 <b class="jade">×1.5</b>；被妖獸的屬性剋制，傷害 <b style="color:#f08a74">×0.7</b>。劍、刀、槍不受影響。</p>
+   <h5 class="gold">試玩版的搭配（最多修兩系）</h5><p>${c('金')}＋${c('水')}：${c('水')}系 +10%，可學相生技能<br>${c('水')}＋${c('火')}：${c('火')}系 −50%<br>${c('火')}＋${c('金')}：${c('金')}系 −50%</p></div></div>
+   <div class="row" style="justify-content:center"><button class="pri" data-act="closePop">知道了</button></div></div>`)}
 function showSkill(k){
   const a=SKILLS[k],lv=skRaw(k),lock=a.req&&skRaw(a.req[0])<a.req[1],free=spTotal()-spUsed(),onBar=S.bar.includes(k);
   pop(`<div style="display:flex;gap:10px;align-items:center"><div class="slot" style="width:48px">${icon('sk_'+k)}</div><div><div class="big">${a.n} <span class="mute">Lv.${lv}/${SKMAX}</span></div><div class="note" style="margin:0">${(x=>x.n+'修・'+((x.fl||[]).find(y=>y[0]===a.f)||[0,''])[1])(SECTS[a.s]||(a.tab?{n:a.s.slice(3),fl:SPS[a.tab].fl}:SPS[a.s]))} · ${a.a?`主動 · 靈力 ${a.mp} · 共用冷卻 ${GCD} 秒`:'被動'}</div></div></div>
@@ -2314,24 +2345,51 @@ function pop(h){$('popb').innerHTML=h;$('pop').classList.add('show')}
 // ===== 藥品（數值集中在 POT，改數字只改這裡）=====
 var POT={flask:{hp:[100,1800,5500,14000,34000],mp:[30,500,1500,4000,9000],cd:30},pill:{mul:1.5,dur:20,cd:60},purple:.6,
   setN:{pill:'丹藥',flask:'藥水'},colN:{red:'回血',blue:'回魔',purple:'雙回',green:'綠',gold:'黃'}};
+/* 歸宗符：不分顏色等級的消耗品，用了回宗門。圖取自法寶「黃紙符」，那個法寶已不再掉落 */
+const TALI='tp_home',TALI_PRICE=50;
+function useTali(){if(W.dead>0||__goBusy)return;if(!(S.pot[TALI]>0)){toast('沒有歸宗符了，雜貨商有賣');return}
+  closePop();closePanel();closeDlg();
+  if(!MAP.sub){S.pot[TALI]--;placePlayer();__snd('tp');toast('回到傳送陣');autoStop('回到宗門');renderSlots();save();return}
+  __goMap('宗門',()=>{S.pot[TALI]--;__snd('tp');enterArea(0);renderSlots();save()})}
+/* 背包裡的消耗品：同一種疊成一格，排在裝備前面，每一種佔一格 */
+const QS=['qsHp','qsMp','qsEx'],inBelt=id=>QS.some(q=>S[q]===id);
+const conIds=()=>{const o={red:0,blue:1,purple:2},key=id=>{if(id===TALI)return -1;const p=potParse(id);return(p.set==='flask'?0:100)+(o[p.c]||0)*10-p.lv};return Object.keys(S.pot).filter(k=>S.pot[k]>0&&!inBelt(k)&&(k===TALI||/^(flask|pill)_(red|blue|purple)_\d$/.test(k))).sort((a,b)=>key(a)-key(b))};
+const gearN=()=>Math.max(0,bagN()-conIds().length),bagUsed=()=>S.bag.length+conIds().length;
+const conImg=id=>{if(id===TALI)return '<img class="pill" src="items/talisman_home.webp" alt="">';const p=potParse(id);return pillImg(p.c,p.lv,p.set)};
+const conCells=()=>conIds().map(id=>`<button class="slot con" data-con="${id}" aria-label="${potName(id)}">${conImg(id)}<small class="sh">${S.pot[id]}</small></button>`).join('');
+const conDesc=id=>{if(id===TALI)return '瞬間傳送回宗門';const p=potParse(id),a=potAmt(id);return(p.set==='flask'?'立即回復':'20 秒內慢慢回復')+[a.hp?'氣血 '+fmt(a.hp):'',a.mp?'靈力 '+fmt(a.mp):''].filter(Boolean).join('、')+`<br>冷卻 ${POT[p.set].cd} 秒`};
+function conInfo(id){const n=S.pot[id]||0,on=inBelt(id);
+  pop(`<div class="conw"><div class="slot con">${conImg(id)}<small class="sh">${n}</small></div><div class="big">${potName(id)}</div><div class="cond">可使用的物品<br>${conDesc(id)}</div>
+   <div class="conb"><button data-act="${on?'conOut':'conIn'}" data-id="${id}">${on?'放回背包':'放入快捷鍵'}</button><button class="pri" data-act="conUse" data-id="${id}" ${n?'':'disabled'}>使用</button><button data-act="conDrop" data-id="${id}" ${n?'':'disabled'}>丟棄</button><button data-act="closePop">關閉</button></div></div>`)}
+const conRef=()=>{renderSlots();if(panel)renderPanel();if(dlg)renderDlg();save()};
+/* 有空格就直接放；三格都滿就問要換掉哪一格 */
+function conIn(id){potMig();const i=QS.findIndex(q=>!S[q]);if(i>=0){qPut(i,id);return}
+  pop(`<div class="conw"><div class="big">換掉哪一格？</div><div class="cond">快捷鍵滿了，換下來的會回到背包。</div><div class="qput">${QS.map((q,i)=>`<button data-qput="${i}:${id}" aria-label="${potName(S[q])}"><span class="qs">${potSlotH(S[q])}</span></button>`).join('')}</div><div class="row" style="justify-content:center"><button data-act="closePop">取消</button></div></div>`)}
+function qPut(i,id){S[QS[i]]=id;closePop();toast(potName(id)+' 已放入快捷鍵');conRef()}
+function conOut(id){for(const q of QS)if(S[q]===id)S[q]='';closePop();toast(potName(id)+' 放回背包');conRef()}
+function conDrop(id,go){if(!go){pop(`<div class="conw"><div class="big">丟棄 ${potName(id)} ×${S.pot[id]||0}？</div><div class="cond">整疊都會丟掉，拿不回來。</div><div class="conb"><button class="warn" data-act="conDropGo" data-id="${id}">丟棄</button><button data-act="closePop">取消</button></div></div>`);return}
+  S.pot[id]=0;closePop();toast('已丟棄 '+potName(id));conRef()}
+/* 自動喝藥：三格裡有對應的藥就喝，不分放在哪一格 */
+function autoPot(k){for(const q of QS){const id=S[q];if(!id||id===TALI||!(S.pot[id]>0)||!potAmt(id)[k]||W.pcd&&W.pcd[potParse(id).set]>0)continue;usePot(id);return}}
+const beltH=()=>`<div class="belt">${QS.map(q=>S[q]?`<button class="qs" data-con="${S[q]}" aria-label="快捷鍵：${potName(S[q])}">${potSlotH(S[q])}</button>`:'<div class="qs" aria-label="空的快捷鍵"></div>').join('')}</div>`;
 function potParse(id){const a=(id||'').split('_');return{set:a[0]==='pill'?'pill':'flask',c:a[1]||'red',lv:+a[2]||1}}
-function potAmt(id){const p=potParse(id),f=POT.flask,i=p.lv-1,k=p.set==='pill'?POT.pill.mul:1,pm=p.c==='purple'?POT.purple:1;
+function potAmt(id){if(id===TALI)return{hp:0,mp:0};const p=potParse(id),f=POT.flask,i=p.lv-1,k=p.set==='pill'?POT.pill.mul:1,pm=p.c==='purple'?POT.purple:1;
   return{hp:(p.c==='red'||p.c==='purple')?Math.round(f.hp[i]*k*pm):0,mp:(p.c==='blue'||p.c==='purple')?Math.round(f.mp[i]*k*pm):0}}
 function potTier(){return realmOf(S.L)>=4?2:1}
 function potRand(){const r=Math.random();return (Math.random()<.5?'pill':'flask')+'_'+(r<.1?'purple':r<.55?'red':'blue')+'_'+potTier()}
 function potAdd(id,n){S.pot[id]=(S.pot[id]||0)+n}
-function potMig(){if(!S.pot)S.pot={};if(!S.qsHp)S.qsHp='flask_red_1';if(!S.qsMp)S.qsMp='flask_blue_1';
+function potMig(){if(!S.pot)S.pot={};if(S.qsHp===undefined)S.qsHp='flask_red_1';if(S.qsMp===undefined)S.qsMp='flask_blue_1';if(S.qsEx===undefined)S.qsEx=TALI;if(S.pot[TALI]===undefined)S.pot[TALI]=3;/* 送 3 張 */
   for(const [k,q,def] of [['hp','qsHp','flask_red_1'],['mp','qsMp','flask_blue_1']]){const ds=Object.getOwnPropertyDescriptor(S.pot,k);if(ds&&ds.get)continue;
     if(ds&&'value' in ds){const v=+ds.value||0;delete S.pot[k];if(v)potAdd(def,v)}
     /* 舊程式用 S.pot.hp / S.pot.mp 的地方，對到快捷鍵上那一格的藥 */
     Object.defineProperty(S.pot,k,{get(){return S.pot[S[q]]||0},set(v){S.pot[S[q]]=v},enumerable:false,configurable:true})}}
-function potName(id){const p=potParse(id);return POT.colN[p.c]+POT.setN[p.set]+p.lv+'級'}
-function potSlotH(id){const p=potParse(id);return pillImg(p.c,p.lv,p.set)+`<span class="pcd" data-pset="${p.set}"></span><small class="sh">${S.pot[id]||0}</small>`}
+function potName(id){if(id===TALI)return '歸宗符';const p=potParse(id);return POT.colN[p.c]+POT.setN[p.set]+p.lv+'級'}
+function potSlotH(id){if(!id)return '<small></small>';if(id===TALI)return conImg(id)+`<small class="sh">${S.pot[id]||0}</small>`;const p=potParse(id);return pillImg(p.c,p.lv,p.set)+`<span class="pcd" data-pset="${p.set}"></span><small class="sh">${S.pot[id]||0}</small>`}
 function usePot(k,manual){
-  potMig();const id=k==='hp'?S.qsHp:S.qsMp,p=potParse(id);if(!W.pcd)W.pcd={pill:0,flask:0};
+  potMig();const id=k==='hp'?S.qsHp:k==='mp'?S.qsMp:QS.includes(k)?S[k]:k;if(!id){if(manual)toast('這格是空的，到背包點消耗品放進來');return}if(id===TALI){if(manual)useTali();return}const p=potParse(id);if(!W.pcd)W.pcd={pill:0,flask:0};
   if(W.pcd[p.set]>0){if(manual)toast(POT.setN[p.set]+'冷卻中 '+Math.ceil(W.pcd[p.set])+' 秒');return}
   if(!(S.pot[id]>0)){if(manual)toast('沒有'+potName(id)+'了');return}
-  const a=potAmt(id);if(!manual&&!(k==='hp'?a.hp:a.mp))return;
+  const a=potAmt(id);
   S.pot[id]--;W.pcd[p.set]=POT[p.set].cd;if(typeof dayAdd==='function')dayAdd('pot');
   if(p.set==='flask'){S.hp=Math.min(P.hp,S.hp+a.hp);S.mp=Math.min(P.mp,S.mp+a.mp)}else W.hot={hp:a.hp/POT.pill.dur,mp:a.mp/POT.pill.dur,t:POT.pill.dur};
   float(pl.x,pl.y-60,potName(id),a.hp?'#7fe08a':'#8ab8ff');
@@ -2339,10 +2397,6 @@ function usePot(k,manual){
 function potTick(dt){potMig();if(!W.pcd)W.pcd={pill:0,flask:0};for(const k in W.pcd)if(W.pcd[k]>0)W.pcd[k]=Math.max(0,W.pcd[k]-dt);
   const h=W.hot;if(h&&h.t>0&&S.hp>0){const s=Math.min(dt,h.t);h.t-=s;S.hp=Math.min(P.hp,S.hp+h.hp*s);S.mp=Math.min(P.mp,S.mp+h.mp*s)}
   for(const el of document.querySelectorAll('#sbar .pcd')){const st=el.dataset.pset,c=W.pcd[st]||0;el.style.display=c>0?'block':'none';if(c>0)el.style.setProperty('--p',(c/POT[st].cd*360)+'deg')}}
-function potPreview(){let h='';for(const [set,nm] of [['pill','丹藥（20 秒慢慢回）'],['flask','藥水（立即回）']]){h+=`<div class="shd">${nm}・冷卻 ${POT[set].cd} 秒</div><div class="pillg">`;
-  for(let l=1;l<=5;l++){h+=`<b>第${'一二三四五'[l-1]}級</b>`;for(const c of PILL_C){const id=`${set}_${c}_${l}`,a=potAmt(id),on=id===S.qsHp||id===S.qsMp;
-    h+=`<button class="qs${on?' on':''}" data-potid="${id}" aria-label="${potName(id)}" title="${a.hp?'血+'+a.hp:''}${a.mp?' 魔+'+a.mp:''}">${pillImg(c,l,set)}<small class="sh">${S.pot[id]||0}</small></button>`}}h+='</div>'}
-  pop(h+'<div style="font-size:11px;opacity:.8;text-align:center;margin:4px 0">點格子＝放到快捷鍵（紅、紫→回血格，藍→回魔格）</div>')}
 var PILL_LV=1;var PILL_SET='pill';var PILL_C=['purple','blue','green','red','gold'];
 function pillImg(c,lv,set){return `<img class="pill" src="items/${set||PILL_SET||'pill'}_${lv||PILL_LV||1}_${c}.webp?v=4" alt="">`}
 function setPillLv(lv,set){PILL_LV=lv;PILL_SET=set||'pill';const a=$('qsHp').querySelector('.pill'),b=$('qsMp').querySelector('.pill');if(a)a.src=`items/${PILL_SET}_${lv}_red.webp?v=4`;if(b)b.src=`items/${PILL_SET}_${lv}_blue.webp?v=4`}
@@ -2379,7 +2433,7 @@ function achvView(){const np=Math.ceil(ACHV.length/CXN);acPg=Math.min(acPg,np-1)
 const EQCAT=[['sword','劍'],['blade','刀'],['spear','槍'],['head','頭飾'],['shoulder','肩膀'],['top','上衣'],['belt','腰帶'],['pants','褲子'],['shoe','鞋子'],['glove','手套'],['neck','項鍊'],['ring','戒指'],['fabao','法寶'],['set','套裝'],['uq','傳說']];
 let eqCat=0,eqSel=null;
 let __eqAll=null;
-function eqAll(){if(__eqAll)return __eqAll;const o={},u=S.uid;for(const [k] of EQCAT)if(EQDB[k])o[k]=[0,1].flatMap(i=>[0,1,2].map(r=>{const it={t:OPEN_BODY.includes(k)?'weapon':k,rar:r,ic:i,name:EQDB[k][r][i]};if(it.t==='weapon')it.wk=k;return{id:k+':'+r+':'+i,it}}));
+function eqAll(){if(__eqAll)return __eqAll;const o={},u=S.uid;for(const [k] of EQCAT)if(EQDB[k])o[k]=[0,1].flatMap(j=>[0,1,2].map(r=>{const i=k==='fabao'&&!r&&!j?2:j,it={t:OPEN_BODY.includes(k)?'weapon':k,rar:r,ic:i,name:EQDB[k][r][i]};if(it.t==='weapon')it.wk=k;return{id:k+':'+r+':'+i,it}}));
   o.set=Object.keys(SETS).flatMap(id=>SETS[id].pc.map((_,p)=>({id:'set:'+id+':'+p,it:genSet(id,p)})));o.uq=Object.keys(UNIQ).map(id=>({id:'uq:'+id,it:genUniq(id)}));S.uid=u;return __eqAll=o}
 function eqcView(){const A=eqAll(),[k,cn]=EQCAT[eqCat],L=A[k],has=x=>!!S.eqc[x.id],all=Object.values(A).flat(),sel2=L[Math.min(eqSel&&eqSel[0]===eqCat?eqSel[2]:0,L.length-1)],ok=has(sel2),it=sel2.it,src=it.uq?'掉落：'+MONN[UNIQ[it.uq].boss]+'（小怪也有極低機率）':it.set?SETS[it.set].n+'，共 '+SETS[it.set].pc.length+' 件':'';
   return `<div class="cxwin"><div class="cxd"><div class="cxpic eqp ${ok?'':'un'}">${eqIcon(it)}</div>
@@ -2399,8 +2453,8 @@ function renderDlg(){
       <div class="srow ck"><span>畫面全黑，角色繼續自動練功</span><button class="pri" data-act="pwOn">開啟</button></div>
       <p class="note" style="color:#ccc">請讓手機螢幕保持亮著，鎖屏或切到別的程式時會停下來。</p>
       <div class="shd">自動服用丹藥</div>
-      <div class="srow"><div class="ck"><span>【回血格】氣血低於</span><span>${S.potHp}%</span></div><input type="range" min="0" max="90" step="5" value="${S.potHp}" data-opt="potHp" aria-label="回春丹門檻"></div>
-      <div class="srow"><div class="ck"><span>【回魔格】靈力低於</span><span>${S.potMp}%</span></div><input type="range" min="0" max="90" step="5" value="${S.potMp}" data-opt="potMp" aria-label="回靈丹門檻"></div>
+      <div class="srow"><div class="ck"><span>氣血低於多少時喝回血藥</span><span>${S.potHp}%</span></div><input type="range" min="0" max="90" step="5" value="${S.potHp}" data-opt="potHp" aria-label="回春丹門檻"></div>
+      <div class="srow"><div class="ck"><span>靈力低於多少時喝回魔藥</span><span>${S.potMp}%</span></div><input type="range" min="0" max="90" step="5" value="${S.potMp}" data-opt="potMp" aria-label="回靈丹門檻"></div>
       <div class="shd">聲音</div>
       <div class="srow"><div class="ck"><span>音樂</span><span>${S.volBgm}%</span></div><input type="range" min="0" max="100" step="5" value="${S.volBgm}" data-opt="volBgm" aria-label="音樂音量"></div>
       <div class="srow"><div class="ck"><span>音效</span><span>${S.volSfx}%</span></div><input type="range" min="0" max="100" step="5" value="${S.volSfx}" data-opt="volSfx" aria-label="音效音量"></div>
@@ -2460,8 +2514,9 @@ document.addEventListener('click',e=>{
   else if(b.id==='autoBtn'){S.auto=!S.auto;W.manual=null;toast(S.auto?'自動戰鬥：開（搜尋全地圖妖獸）':'自動戰鬥：關（視野圈內的妖獸會自動攻擊）');tipOff=true;renderSlots()}
   else if(b.id==='qsHp')usePot('hp',true);
   else if(b.id==='qsMp')usePot('mp',true);
-  else if(b.id==='pillBtn')potPreview();
-  else if(d.potid){const p=potParse(d.potid);if(p.c==='green'||p.c==='gold'){toast('黃、綠色功能還沒決定');return}if(p.c==='blue')S.qsMp=d.potid;else S.qsHp=d.potid;closePop();renderSlots();toast('快捷鍵：'+potName(d.potid))}
+  else if(b.id==='qsEx')usePot('qsEx',true);
+  else if(d.con)conInfo(d.con);
+  else if(d.qput){const[i,id]=d.qput.split(':');qPut(+i,id)}
   else if(d.pilllv){setPillLv(+d.pilllv,d.pillset);closePop();toast('快捷鍵丹藥：第'+d.pilllv+'級')}
   else if(b.id==='pgUp'){S.page=(S.page+2)%3;renderSlots()}
   else if(b.id==='pgDn'){S.page=(S.page+1)%3;renderSlots()}
@@ -2519,6 +2574,12 @@ document.addEventListener('click',e=>{
     else if(a==='start'){S.started=true;closePop()}
     else if(a==='pwOn')pwOn();
     else if(a==='annOk')annOk();
+    else if(a==='wx')wxInfo();
+    else if(a==='conIn')conIn(d.id);
+    else if(a==='conOut')conOut(d.id);
+    else if(a==='conDrop')conDrop(d.id);
+    else if(a==='conDropGo')conDrop(d.id,1);
+    else if(a==='conUse'){const id=d.id;closePop();usePot(id,true);if(id!==TALI)conRef()}
   }
 });
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.cond!==undefined)S.cond[+d.cond]=e.target.value});
@@ -2599,7 +2660,7 @@ async function mvIn(){const m=/^#m=([zp][\w-]+)$/.exec(location.hash);if(!m||FRA
 S.auto=false;/* 每次開遊戲都先不自動戰鬥，由玩家自己按 */
 finMig();const off=offline();recalc();if(S.hp>P.hp)S.hp=P.hp;checkDay();
 enterArea(0);renderSlots();
-function bagRoom(){if(S.bag.length<bagN())return true;const w=S.bag.filter(x=>x.t!=='weapon').sort((a,b)=>itemScore(a)-itemScore(b))[0];if(!w)return false;S.bag=S.bag.filter(x=>x!==w);S.stones+=sellVal(w);return true}
+function bagRoom(){if(S.bag.length<gearN())return true;const w=S.bag.filter(x=>x.t!=='weapon').sort((a,b)=>itemScore(a)-itemScore(b))[0];if(!w)return false;S.bag=S.bag.filter(x=>x!==w);S.stones+=sellVal(w);return true}
 /* 開局送劍、刀、槍各一把（只送一次）；之後只有全身上下都沒有兵器時才補一把劍 */
 function ensureWeapons(){const all=[S.eq.weapon,...S.bag,...(S.box||[])].filter(x=>x&&x.t==='weapon');
   if(!S.wpn||!all.length)for(const wk of S.wpn?['sword']:OPEN_BODY){if(all.some(x=>wkOf(x)===wk)||!bagRoom())continue;const w=genItem(0,1,'weapon',{wk});w.free=1;if(!S.eq.weapon)S.eq.weapon=w;else S.bag.push(w)}
@@ -2655,7 +2716,7 @@ function frame(now){
   if(dirty.all)drawPortrait(hpc);
   if(dirty.all||dirty.ui){renderSlots();if(panel&&!$('pop').classList.contains('show'))renderPanel();dirty.all=dirty.ui=0}
   tipTick();
-  if(uiT>1){uiT=0;navDots();if(!tabOff)bqNotice();if(panel&&(panel==='char'||panel==='quest'||panel==='achv')&&!$('pop').classList.contains('show')&&!(document.activeElement&&$('pbody').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))renderPanel();if(S.pot)$('qsHp').lastElementChild.textContent=S.pot[S.qsHp]||0,$('qsMp').lastElementChild.textContent=S.pot[S.qsMp]||0}
+  if(uiT>1){uiT=0;navDots();if(!tabOff)bqNotice();if(panel&&(panel==='char'||panel==='quest'||panel==='achv')&&!$('pop').classList.contains('show')&&!(document.activeElement&&$('pbody').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))renderPanel();if(S.pot)$('qsHp').lastElementChild.textContent=S.pot[S.qsHp]||0,$('qsMp').lastElementChild.textContent=S.pot[S.qsMp]||0,$('qsEx').lastElementChild.textContent=S.pot[S.qsEx]||0}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
