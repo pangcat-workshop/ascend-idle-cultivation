@@ -1898,6 +1898,7 @@ window.LGD={
 "贊助純屬心意，沒有額外獎勵，也不影響遊戲內容。更新會隨緣慢慢做。": "Support is purely a kind gesture. It gives no extra rewards and does not affect the game. Updates will come slowly, when time allows.",
 "前往贊助頁面": "Go to the support page",
 "每 10 秒自動存在這個瀏覽器，離開畫面時也會存，分頁切到背景會繼續掛機，關掉就算離線。離線時只會得到少量靈石和丹藥（最多算 8 小時），沒有修為。": "Saved in this browser every 10 seconds and when you leave the page. Training continues in a background tab. Closing it counts as offline. Offline you only gain a few Spirit Stones and potions (up to 8 hours), no cultivation.",
+"[施工中]": "[Under construction]",
 "煉氣期": "Qi Refining",
 "煉氣圓滿": "Qi Refining Peak",
 "煉氣初期": "Early Qi Refining",
