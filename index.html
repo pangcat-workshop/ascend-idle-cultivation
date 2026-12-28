@@ -559,11 +559,13 @@ const pic=fetch('ui/studio/pangcat_v4c.webp?v=6').then(r=>{if(!r.ok)throw 0;retu
 const snd=!ac?Promise.resolve(null):fetch('audio/studio.mp3?v=3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((y,n)=>{const p=ac.decodeAudioData(a,y,n);p&&p.catch&&p.catch(n)})).catch(()=>null);
 const end=()=>{if(done)return;done=true;window.__stEnd=Date.now();free();if(src)try{src.g.gain.setTargetAtTime(0,ac.currentTime,.12);src.n.stop(ac.currentTime+.7)}catch(e){}
   el.style.opacity='0';setTimeout(()=>el.remove(),650)};
+const ready=()=>!ac||!vol||ac.state==='running'?null:new Promise(y=>{ac.addEventListener('statechange',()=>{if(ac.state==='running')y()});setTimeout(y,2000)});
 function go(){if(going)return;going=true;tap.hidden=true;
   setTimeout(()=>{if(!el.classList.contains('on'))end()},9000);
-  Promise.all([pic,Promise.race([snd,new Promise(y=>setTimeout(y,4000))])]).then(([u,b])=>{if(done)return;im.__ld=1;
+  Promise.all([pic,Promise.race([snd,new Promise(y=>setTimeout(y,4000))]),ready()]).then(([u,b])=>{if(done)return;im.__ld=1;
     im.onload=()=>{el.classList.add('on');window.__stEnd=Date.now()+6400;free();setTimeout(end,6250);
-      if(b&&vol&&ac.state==='running')try{const n=ac.createBufferSource(),g=ac.createGain();g.gain.value=(vol/100)**2*1.6;n.buffer=b;n.connect(g);g.connect(ac.destination);n.start();src={n,g}}catch(e){}};
+      const T=Date.now(),play=()=>{const at=(Date.now()-T)/1000;if(src||done||at>5)return;try{const n=ac.createBufferSource(),g=ac.createGain();g.gain.value=(vol/100)**2*1.6;n.buffer=b;n.connect(g);g.connect(ac.destination);n.start(0,at);src={n,g}}catch(e){}};
+      if(b&&vol){if(ac.state==='running')play();else ac.addEventListener('statechange',()=>{if(ac.state==='running')play()})}};
     im.onerror=end;im.src=u;setTimeout(()=>el.addEventListener('click',end),300)})}
 el.addEventListener('click',()=>{if(going)return;if(ac&&ac.state!=='running'){const p=ac.resume();p&&p.catch&&p.catch(()=>{})}go()});
 const start=()=>setTimeout(()=>{if(going||window.__lgAsk)return;if(!ac||!vol||ac.state==='running')go();else tap.hidden=false},700);
