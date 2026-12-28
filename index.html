@@ -392,14 +392,14 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .svTip{position:absolute;left:8px;bottom:76px;z-index:4;display:flex;align-items:center;gap:5px;height:20px;padding:0 7px;font-size:11px;line-height:20px;color:#e8f2ec;background:#0b1413b8;border:1px solid #c8994f66;border-radius:3px;pointer-events:none;opacity:0;transition:opacity .25s}
 .mvA{display:inline-block;padding:8px 14px;color:#fff;background:#2f7d63;border:1px solid var(--gold);text-decoration:none}
 .svTip.on{opacity:1}
-#spon{position:absolute;left:8px;bottom:76px;z-index:4;width:44px;height:44px;min-height:0;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;gap:0;font-size:10px;line-height:11px;color:#f6d77a;background:#0b1413b0;border:1px solid #c8994f88;border-radius:6px;box-shadow:none}#spon[hidden]{display:none}
+#spon,#fbBtn{position:absolute;left:8px;bottom:76px;z-index:4;width:44px;height:44px;min-height:0;padding:2px 0 0;display:flex;flex-direction:column;align-items:center;gap:0;font-size:10px;line-height:11px;color:#f6d77a;background:#0b1413b0;border:1px solid #c8994f88;border-radius:6px;box-shadow:none}#fbBtn{left:58px;text-decoration:none;box-sizing:border-box;border-radius:0!important}
 #spon:not([hidden])~.svTip{bottom:124px}
 .sponGo{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:10px 0;color:#2a1406;background:#e7c35a;border:1px solid #2a1406;border-radius:4px;font-weight:700}
 .svTip i{width:8px;height:8px;border:2px solid var(--jade);border-right-color:transparent;border-radius:50%;animation:svSpin .7s linear infinite}
 .svTip.ok i{animation:none;background:var(--jade);border-color:var(--jade);width:6px;height:6px;border-width:0}
 .svTip.bad{opacity:1;color:#ffb0a0;border-color:var(--cin)}.svTip.bad i{animation:none;border:0;background:var(--cin)}
 @keyframes svSpin{to{transform:rotate(360deg)}}
-.land .svTip,.land #spon{bottom:8px}.land.narrow .svTip,.land.narrow #spon{bottom:112px}.land #spon:not([hidden])~.svTip{bottom:56px}.land.narrow #spon:not([hidden])~.svTip{bottom:160px}
+.land .svTip,.land #spon,.land #fbBtn{bottom:8px}.land.narrow .svTip,.land.narrow #spon,.land.narrow #fbBtn{bottom:112px}.land #spon:not([hidden])~.svTip{bottom:56px}.land.narrow #spon:not([hidden])~.svTip{bottom:160px}
 .land #bossBox{top:8px!important}
 .land .toast{top:84px!important}
 .land #brk{top:44px}
@@ -500,7 +500,7 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .en .toast{white-space:normal;width:max-content;max-width:min(330px,86%);text-align:center;box-sizing:border-box}
 .en #mini #mmName{font-size:9px;letter-spacing:0}
 </style>
-<script src="lang_en.js?v=4"></script>
+<script src="lang_en.js?v=5"></script>
 <script>
 /* ================= 語言 ================= */
 (function(){const KEY='xiuxian_lang',HAN=/[\u3400-\u9fff]/,FW=/[\u3400-\u9fff，。：（）「」、！？；＋％～]/,SAVE='xiuxian_portrait_v1';
@@ -618,6 +618,7 @@ window.addEventListener('load',()=>{docOk=true;up()});setTimeout(function hard()
   <div class="toast" id="toast"></div>
   <div id="actBar"></div>
   <button id="spon" aria-label="贊助"><svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><path fill="#cfe9df" d="M5 1h1v2H5zM6 3h1v1H6zM9 1h1v1H9zM10 2h1v2h-1z"/><path fill="#2a1406" d="M2 5h11v1h2v5h-3v1h-1v1H4v-1H3v-1H2z"/><path fill="#5fbf9a" d="M3 6h9v4h-1v1h-1v1H5v-1H4v-1H3z"/><path fill="#a9ecd0" d="M4 7h1v3H4z"/><path fill="#b8743a" d="M3 6h9v1H3z"/><path fill="#5fbf9a" d="M13 7h1v3h-1z"/><path fill="#c8994f" d="M2 14h11v1H2z"/></svg><span>贊助</span></button>
+  <a id="fbBtn" href="https://tally.so/r/PRldDP" target="_blank" rel="noopener noreferrer" aria-label="填寫意見表單"><svg viewBox="0 0 16 16" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2a1406" d="M2 2h12v1h1v8h-1v1H8v1H7v1H6v1H4v-3H2v-1H1V3h1z"/><path fill="#f1e4c6" d="M2 3h12v8H7v1H6v1H5v-2H2z"/><path fill="#8a5a2c" d="M4 5h8v1H4zM4 7h8v1H4zM4 9h5v1H4z"/></svg><span>意見</span></a>
   <div class="svTip" id="svTip" role="status"><i></i><span>儲存中…</span></div>
   <div id="sbar">
     <div id="autoTip" role="status"><b>這是自動戰鬥</b><br>按一下，角色就會自己找妖獸打。</div>
@@ -2545,10 +2546,7 @@ function renderDlg(){
       <div class="srow ck"><span>存檔狀態</span><b style="font-weight:400" id="svState">${saveState()}</b></div>${canSave()?'':noSaveH()}${moveH()}
       <p class="note" style="color:#ccc">每 10 秒自動存在這個瀏覽器，離開畫面時也會存，分頁切到背景會繼續掛機，關掉就算離線。離線時只會得到少量靈石和丹藥（最多算 8 小時），沒有修為。</p>
       <div class="row"><button data-act="export">複製存檔碼</button><button data-act="import">讀取存檔碼</button><button class="warn" data-act="reset">刪除存檔</button></div>
-      <textarea id="saveTxt" placeholder="存檔碼" aria-label="存檔碼" style="margin-top:6px"></textarea>
-      <div class="shd">意見回饋</div>
-      <p class="note" style="color:#ccc">遇到問題或有建議都可以告訴我們，不用登入。</p>
-      <a class="sponGo" style="margin-top:4px" href="https://tally.so/r/PRldDP" target="_blank" rel="noopener noreferrer">填寫意見表單</a>`;}
+      <textarea id="saveTxt" placeholder="存檔碼" aria-label="存檔碼" style="margin-top:6px"></textarea>`;}
   else if(dlg==='map'){t=(MAP.sub||AREAS[0].n)+'';
     h=`<div class="mapwin"><div class="note" style="text-align:center;margin:0 0 6px;color:#cfd8d2">${mapNote()}</div>
       <div class="mapbig"><canvas id="bigMap" width="320" height="320"></canvas></div>

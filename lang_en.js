@@ -1902,6 +1902,7 @@ window.LGD={
 "意見回饋": "Feedback",
 "遇到問題或有建議都可以告訴我們，不用登入。": "Found a bug or have an idea? Tell us. No sign-in needed.",
 "填寫意見表單": "Open the feedback form",
+"意見": "Feedback",
 "煉氣期": "Qi Refining",
 "煉氣圓滿": "Qi Refining Peak",
 "煉氣初期": "Early Qi Refining",
