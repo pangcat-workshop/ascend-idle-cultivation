@@ -483,10 +483,69 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 #studio.on img{opacity:1}
 #stTap{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:20px "DotGothic16",monospace;color:#a4581c;letter-spacing:2px;animation:stBlink 1.6s ease-in-out infinite}
 #stTap[hidden]{display:none}
+#lgAsk{position:fixed;inset:0;z-index:10001;background:#10181a;display:flex;align-items:center;justify-content:center}#lgAsk[hidden]{display:none}
+.lgB{display:flex;flex-direction:column;gap:10px;width:min(80vw,300px);text-align:center;color:#f6d77a;font-size:18px}.lgB b{font-weight:400}.lgB button{font-size:20px;padding:14px 0}.lgB small{font-size:13px;color:#cfd8d2}
 @keyframes stBlink{0%,100%{opacity:1}50%{opacity:.35}}
 #ldrMsg{font:32px "DotGothic16",monospace;color:#f6d77a;margin-top:20px;text-align:center}
 #ldrStay{margin-top:24px;font:28px "DotGothic16",monospace;color:#e8dcb8;background:#22302c;border:2px solid #8a7440;border-radius:8px;padding:22px 36px}
+
+/* 英文字比較長，只在英文版縮小或換行 */
+.en .node em{left:-12px;right:-12px;font-size:10px;line-height:11px}
+.en .wxs text{font-size:15px;transform:translateY(-2px)}
+.en .ck button,.lgR button{flex:none;min-width:64px;white-space:nowrap}
+.en .cxg button.cxe{font-size:11px;line-height:12px}.en .cxe>span:first-child{white-space:normal}
+.en .toast{white-space:normal;width:max-content;max-width:min(330px,86%);text-align:center;box-sizing:border-box}
+.en #mini #mmName{font-size:9px;letter-spacing:0}
 </style>
+<script src="lang_en.js?v=1"></script>
+<script>
+/* ================= 語言 ================= */
+(function(){const KEY='xiuxian_lang',HAN=/[\u3400-\u9fff]/,FW=/[\u3400-\u9fff，。：（）「」、！？；＋％～]/,SAVE='xiuxian_portrait_v1';
+const D=window.LGD||{},M=new Map(),PT=[],cache=new Map();
+const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+for(const k in D){if(k.includes('¤'))PT.push({n:k.replace(/¤/g,'').length,re:new RegExp('^'+k.split('¤').map(x=>esc(x).replace(/ /g,'\\s+')).join('([\\s\\S]*?)')+'$'),en:D[k]});else M.set(k,D[k])}
+PT.sort((a,b)=>b.n-a.n);
+const heads=new Map();for(const k of M.keys()){const c=k[0];if(!heads.has(c))heads.set(c,[]);heads.get(c).push(k)}
+for(const a of heads.values())a.sort((x,y)=>y.length-x.length);
+const PU={'，':', ','。':'. ','：':': ','；':'; ','！':'! ','？':'? ','、':', ','（':' (','）':') ','「':' "','」':'" ','・':' · ','～':'~','＋':' + ','％':'%','／':'/','　':'  '};
+/* 沒有整句對照時：逐段換最長的詞，標點改半形 */
+function seg(s){let o='',i=0;while(i<s.length){const c=s[i];let hit=null;if(HAN.test(c)||heads.has(c))for(const k of heads.get(c)||[])if(s.startsWith(k,i)){hit=k;break}
+  if(hit){const e=M.get(hit);if(/[A-Za-z0-9.%)"]$/.test(o)&&/^[A-Za-z0-9]/.test(e))o+=' ';o+=e;i+=hit.length;if(i<s.length&&/[A-Za-z0-9+\u3400-\u9fff]/.test(s[i])&&!/\s$/.test(o))o+=' '}
+  else{o+=PU[c]!==undefined?PU[c]:c;i++}}
+  return o.replace(/ +([,.;:!?)])/g,'$1').replace(/ {2,}/g,' ')}
+const lead=/^\s*/,tail=/\s*$/;
+function core(t,d){if(!t||!FW.test(t))return t;let v=M.get(t);if(v!==undefined)return v;
+  if(d<5){const h=/^· ?(?=\S)/.exec(t);if(h)return '· '+core(t.slice(h[0].length),d+1);if(t.includes(' · ')&&!M.has(t)){const q=t.split(' · ').map(x=>core(x,d+1)).join(' · ');if(!HAN.test(q))return q}}
+  if(d<5)for(const p of PT){const m=p.re.exec(t);if(!m||p.n<1)continue;let ok=true,k=0;const g=[];for(let i=1;i<m.length;i++){if(m[i]===t){ok=false;break}const x=lead.exec(m[i])[0],y=m[i].trim(),z=y?core(y,d+1):'';if(HAN.test(z)){ok=false;break}g.push(z)}
+    if(!ok)continue;return p.en.replace(/¤|\{(\d)(l?)\}/g,(a,n,l)=>{const z=n?g[n-1]:g[k++];const w=z===undefined?'':z;return l?w.charAt(0).toLowerCase()+w.slice(1):w})}
+  if(window.__lgSeg)window.__lgSeg.add(t+' → '+seg(t).trim());return seg(t).trim()}
+const SOLO={'，':', ','：':': ','。':'.','＋':' + ','、':', '};
+function T(s){if(!FW.test(s))return s;let v=cache.get(s);if(v!==undefined)return v;
+  const a=lead.exec(s)[0],b=tail.exec(s)[0],t=s.trim().replace(/\s+/g,' ');v=SOLO[t]!==undefined?SOLO[t]:a+core(t,0)+b;
+  if(window.__lgMiss&&HAN.test(v))window.__lgMiss.add(s);
+  if(cache.size>6000)cache.clear();cache.set(s,v);return v}
+window.LG='zh';window.TR=s=>window.LG==='en'?T(String(s)):s;
+/* 畫布上的字 */
+for(const f of['fillText','strokeText','measureText']){const P=CanvasRenderingContext2D.prototype,o=P[f];P[f]=function(t,...a){return o.call(this,window.LG==='en'&&typeof t==='string'?T(t):t,...a)}}
+/* 網頁上的字：記住原本的中文，切回中文時還原 */
+const zh=new WeakMap(),AT=['aria-label','placeholder','title','alt'];
+const txt=n=>{const v=n.nodeValue;if(v&&FW.test(v)&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('[data-raw],script,style,textarea'))){let e=T(v);if(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('#mmName'))e=e.replace(' Forest','');/* 小地圖名牌很窄 */if(e!==v){zh.set(n,[v,e]);n.nodeValue=e}}};
+const att=(n,a)=>{const v=n.getAttribute(a);if(v&&FW.test(v)&&!n.closest('[data-raw]')){const e=T(v);if(e!==v){let m=zh.get(n);if(!m)zh.set(n,m={});m[a]=[v,e];n.setAttribute(a,e)}}};
+function walk(n,f,g){if(n.nodeType===3){f(n);return}if(n.nodeType!==1&&n.nodeType!==9)return;const w=document.createTreeWalker(n,5);let x=n;do{if(x.nodeType===3)f(x);else if(x.nodeType===1)for(const a of AT)if(x.hasAttribute(a))g(x,a)}while(x=w.nextNode())}
+const mo=new MutationObserver(L=>{for(const m of L){if(m.type==='characterData')txt(m.target);else if(m.type==='attributes')att(m.target,m.attributeName);else for(const n of m.addedNodes)walk(n,txt,att)}});
+function on(){document.documentElement.lang='en';document.documentElement.classList.add('en');walk(document,txt,att);mo.observe(document,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT})}
+function off(){mo.disconnect();document.documentElement.lang='zh-Hant';document.documentElement.classList.remove('en');walk(document,n=>{const m=zh.get(n);if(m&&n.nodeValue===m[1])n.nodeValue=m[0]},(n,a)=>{const m=zh.get(n);if(m&&m[a]&&n.getAttribute(a)===m[a][1])n.setAttribute(a,m[a][0])})}
+window.setLang=(l,keep)=>{l=l==='en'?'en':'zh';if(keep!==false)try{localStorage.setItem(KEY,l)}catch(e){}if(l===window.LG)return;window.LG=l;l==='en'?on():off();try{dispatchEvent(new Event('langchange2'))}catch(e){}};
+let l=null,had=false;try{l=localStorage.getItem(KEY);const o=JSON.parse(localStorage.getItem(SAVE)||'null');if(o&&o.started){had=true;if(!l)l=o.lang||'zh'}}catch(e){}
+if(l)setLang(l,false);
+window.__lgAsk=!l&&!had&&!/^#m=/.test(location.hash);window.__lgMv=!l&&!had&&!window.__lgAsk;/* 帶著進度搬過來的人沿用原本的語言 */
+})();
+</script>
+<div id="lgAsk" data-raw role="dialog" aria-label="請選擇語言 Choose your language" hidden><div class="lgB"><b>請選擇語言</b><b lang="en">Choose your language</b><button type="button" data-l="zh">中文</button><button type="button" data-l="en" lang="en">English</button><small>之後可以在「設定」更改</small><small lang="en">You can change this later in Settings</small></div></div>
+<script>
+(function(){const e=document.getElementById('lgAsk');if(!window.__lgAsk){e.remove();return}e.hidden=false;
+e.addEventListener('click',v=>{const b=v.target.closest('[data-l]');if(!b)return;setLang(b.dataset.l);window.__lgAsk=false;e.remove();const s=document.getElementById('studio');if(s)s.click()})})();
+</script>
 <div id="studio" aria-label="pangcat workshop"><img id="studioImg" alt="pangcat workshop"><div id="stTap" hidden>點一下畫面開始</div></div>
 <script>
 /* 工作坊開頭：瀏覽器要先點一下才准出聲，所以不能自動出聲時先請玩家點一下，再一起播動畫和音效 */
@@ -507,7 +566,7 @@ function go(){if(going)return;going=true;tap.hidden=true;
       if(b&&vol&&ac.state==='running')try{const n=ac.createBufferSource(),g=ac.createGain();g.gain.value=(vol/100)**2*1.6;n.buffer=b;n.connect(g);g.connect(ac.destination);n.start();src={n,g}}catch(e){}};
     im.onerror=end;im.src=u;setTimeout(()=>el.addEventListener('click',end),300)})}
 el.addEventListener('click',()=>{if(going)return;if(ac&&ac.state!=='running'){const p=ac.resume();p&&p.catch&&p.catch(()=>{})}go()});
-const start=()=>setTimeout(()=>{if(going)return;if(!ac||!vol||ac.state==='running')go();else tap.hidden=false},700);
+const start=()=>setTimeout(()=>{if(going||window.__lgAsk)return;if(!ac||!vol||ac.state==='running')go();else tap.hidden=false},700);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();
 </script>
 <div id="pw" role="dialog" aria-label="省電掛機模式"><img alt="放置修仙" src="ui/loading/logo0.webp"><div class="pwC"><div id="pwS">向右滑到底，離開掛機<div id="pwK" role="slider" tabindex="0" aria-label="離開掛機，向右滑到底" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">»</div></div><button id="pwM" type="button">靜音</button></div></div>
@@ -805,7 +864,7 @@ const fresh=()=>({v:2,name:'無名散修',L:0,exp:0,hp:1e9,mp:1e9,stones:0,jade:
   q:{i:0,base:0,done:false},areaKills:[0],daily:{date:'',c:{},on:0,k:0,n:0},bq:null,mk:{},bd:{},sum:{d:'',n:0,x:0},bagX:0,end:0,fin:1,wpn:0,achv:[],codex:{},cards:{},eqc:{},cxNew:0,
   sign:{last:'',streak:0},st:{kills:0,casts:0,sold:0,maxRar:0},last:Date.now(),uid:1,log:[],started:false});
 let S=fresh();
-function loadInto(o){const f=fresh();S=Object.assign(f,o);S.fin=o.fin||0;for(const k of ['up','attr','pot','q','daily','sign','st','codex','cards','eqc'])S[k]=Object.assign(f[k],o[k]||{});if(!Array.isArray(S.bar)||S.bar.length!==24)S.bar=f.bar;if(!Array.isArray(S.cond)||S.cond.length!==24)S.cond=f.cond;if(!SECTS[S.sect]||SECTS[S.sect].lock)S.sect='sword';for(const k in S.sk)if(!SKILLS[k])delete S.sk[k];S.bar=S.bar.map(k=>SKILLS[k]?k:null);migrateEq();if(!(o&&o.v3)){const oL=S.L||0;S.L=Math.min(17,Math.floor(oL/9)*3+Math.floor((oL%9)/3));S.best=Math.min(17,S.best||S.L);S.exp=0;S.attr={str:0,agi:0,con:0,spi:0};migrateV3();if(spUsed()>spTotal())S.sk={}}S.v3=1;try{for(const it of [...S.bag,...Object.values(S.eq)])if(it)eqCollect(it);S.cxNew=o&&o.cxNew?1:0}catch(e){}}
+function loadInto(o){if(window.__lgMv&&o.lang){window.__lgMv=false;setLang(o.lang)}const f=fresh();S=Object.assign(f,o);S.fin=o.fin||0;for(const k of ['up','attr','pot','q','daily','sign','st','codex','cards','eqc'])S[k]=Object.assign(f[k],o[k]||{});if(!Array.isArray(S.bar)||S.bar.length!==24)S.bar=f.bar;if(!Array.isArray(S.cond)||S.cond.length!==24)S.cond=f.cond;if(!SECTS[S.sect]||SECTS[S.sect].lock)S.sect='sword';for(const k in S.sk)if(!SKILLS[k])delete S.sk[k];S.bar=S.bar.map(k=>SKILLS[k]?k:null);migrateEq();if(!(o&&o.v3)){const oL=S.L||0;S.L=Math.min(17,Math.floor(oL/9)*3+Math.floor((oL%9)/3));S.best=Math.min(17,S.best||S.L);S.exp=0;S.attr={str:0,agi:0,con:0,spi:0};migrateV3();if(spUsed()>spTotal())S.sk={}}S.v3=1;try{for(const it of [...S.bag,...Object.values(S.eq)])if(it)eqCollect(it);S.cxNew=o&&o.cxNew?1:0}catch(e){}}
 function migrateEq(){const fix=it=>{if(it&&OLD_T[it.t])it.t=OLD_T[it.t];return it};S.bag=(S.bag||[]).map(fix).filter(it=>it&&ITEMT[it.t]);const ne={};for(const k in S.eq){const it=fix(S.eq[k]);if(!it||!ITEMT[it.t])continue;const nk=OLD_SLOT[k]||k;if(SLOTS.some(x=>x[0]===nk))ne[nk]=it;else S.bag.push(it)}S.eq=ne}
 /* 存檔（12/28）：localStorage 為主，另留 5 分鐘前的備份與一份 IndexedDB；同時只有最後打開的分頁能存 */
 const BK_KEY=SAVE_KEY+'_bk',TAB_KEY=SAVE_KEY+'_tab',TAB_ID=Date.now()+'_'+Math.random();
@@ -819,7 +878,7 @@ const idbGet=()=>idb.then(d=>d?new Promise(y=>{try{const q=d.transaction('s').ob
 const $=id=>document.getElementById(id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const fmt=n=>{n=Math.floor(n);if(n<1e4)return String(n);if(n<1e8)return (n/1e4).toFixed(n<1e5?1:0)+'萬';return (n/1e8).toFixed(1)+'億'};
+const fmt=n=>{n=Math.floor(n);if(window.LG==='en')return n<1e4?String(n):n<1e6?(n/1e3).toFixed(n<1e5?1:0)+'K':n<1e9?(n/1e6).toFixed(1)+'M':(n/1e9).toFixed(1)+'B';if(n<1e4)return String(n);if(n<1e8)return (n/1e4).toFixed(n<1e5?1:0)+'萬';return (n/1e8).toFixed(1)+'億'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const realmOf=L=>Math.floor(L/3);
 const realmName=L=>REALMS[Math.min(5,realmOf(L))]+STAGE[L%3];
@@ -2449,7 +2508,9 @@ function renderDlg(){
     h=`<div class="days">${[0,1,2,3,4,5,6,7].map(i=>{const lbl=i<7?'第'+NUM[i]+'天':'七天以後',done=i<cur||(!canSign()&&i===Math.min(S.sign.streak-1,7)),on=canSign()&&i===cur;return `<div class="${on?'on':''} ${done&&!on?'done':''}">${lbl}<div class="rn">${i<7?['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ'][i]:'Ⅶ<sup>+</sup>'}</div><span class="jade">仙玉 +${Math.min(i+1,7)}</span>${on?'<button class="pri" data-act="sign" style="width:100%;margin-top:4px">簽到</button>':done?'<div class="mute">已領</div>':''}</div>`}).join('')}</div>
       <p class="note" style="color:#ccc">連續簽到 ${S.sign.streak} 天。中斷一天會回到第一天。仙玉 ${fmt(S.jade)}</p>`;}
   else if(dlg==='set'){t='遊戲設置';n='試玩版';
-    h=`<div class="shd">省電掛機</div>
+    h=`<div class="shd">語言 Language</div>
+      <div class="srow row lgR" data-raw><button class="${LG==='zh'?'pri':''}" data-act="lgZh" aria-pressed="${LG==='zh'}">中文</button><button class="${LG==='en'?'pri':''}" data-act="lgEn" aria-pressed="${LG==='en'}">English</button></div>
+      <div class="shd">省電掛機</div>
       <div class="srow ck"><span>畫面全黑，角色繼續自動練功</span><button class="pri" data-act="pwOn">開啟</button></div>
       <p class="note" style="color:#ccc">請讓手機螢幕保持亮著，鎖屏或切到別的程式時會停下來。</p>
       <div class="shd">自動服用丹藥</div>
@@ -2465,7 +2526,7 @@ function renderDlg(){
       <div class="srow ck"><span>傷害數字顯示</span><input type="checkbox" data-opt="dmgNum" ${S.dmgNum?'checked':''}></div>
       <div class="srow ck"><span>屏幕震動效果</span><input type="checkbox" data-opt="shake" ${S.shake?'checked':''}></div>
       <div class="shd">角色</div>
-      <div class="srow"><div>道號</div><input type="text" maxlength="8" value="${esc(S.name)}" data-opt="name" aria-label="道號"></div>
+      <div class="srow"><div>道號</div><input type="text" maxlength="${LG==='en'?14:8}" value="${esc(TR(S.name))}" data-opt="name" aria-label="道號"></div>
       <div class="shd">存檔</div>
       <div class="srow ck"><span>存檔狀態</span><b style="font-weight:400" id="svState">${saveState()}</b></div>${canSave()?'':noSaveH()}${moveH()}
       <p class="note" style="color:#ccc">每 3 秒自動存在這個瀏覽器，離開畫面時也會存，分頁切到背景會繼續掛機，關掉就算離線。離線時只會得到少量靈石和丹藥（最多算 8 小時），沒有修為。</p>
@@ -2567,6 +2628,7 @@ document.addEventListener('click',e=>{
     else if(a==='import'){try{const o=oldCode($('saveTxt').value);if(!okSave(o))throw 0;loadInto(o);bootSave();save();toast('已讀取存檔')}catch(err){toast('存檔碼無效')}}
     else if(a==='reset')pop(`<div class="big">刪除存檔？</div><p>所有進度，包括仙骨與輪迴次數都會清除，無法復原。</p><div class="row"><button class="warn" data-act="resetGo">刪除並重來</button><button data-act="closePop">取消</button></div>`);
     else if(a==='resetGo'){S=fresh();S.started=true;try{localStorage.removeItem(SAVE_KEY);localStorage.removeItem(BK_KEY)}catch(err){}idbPut(null);ensureWeapons();recalc();S.hp=P.hp;S.mp=P.mp;enterArea(0);closePop();closeDlg();renderSlots()}
+    else if(a==='lgZh'||a==='lgEn'){setLang(a==='lgEn'?'en':'zh');dirty.ui=1;renderDlg();save()}
     else if(a==='mvUse'){if(mvO){const o=mvO;mvO=null;takeSave(o)}}
     else if(a==='oldSave')pop(`<div class="big gold">貼上存檔碼</div><p>在原本的遊戲打開「設定」，按「複製存檔碼」，再貼到這裡。</p><textarea id="oldTxt" placeholder="存檔碼" aria-label="存檔碼" style="width:100%;height:90px"></textarea><div class="row"><button class="pri" data-act="oldGo">讀取進度</button><button data-act="startPop">返回</button></div>`);
     else if(a==='oldGo'){try{const o=oldCode($('oldTxt').value);if(!okSave(o))throw 0;takeSave(o)}catch(err){toast('存檔碼無效')}}
@@ -2600,7 +2662,7 @@ function doReborn(){
 }
 
 /* ================= 存檔與離線 ================= */
-function save(){if(tabCheck())return;S.last=Date.now();const j=JSON.stringify(S);
+function save(){if(tabCheck())return;S.last=Date.now();S.lang=LG;const j=JSON.stringify(S);
   if(S.last-bkT>3e5){bkT=S.last;try{const o=localStorage.getItem(SAVE_KEY);if(o)localStorage.setItem(BK_KEY,o)}catch(e){}}
   try{localStorage.setItem(SAVE_KEY,j);lsOK=true}catch(e){lsOK=false;saveErr=e.name||'錯誤'}
   if(S.started){idbPut(j);svTip()}}
