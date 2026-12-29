@@ -2852,7 +2852,7 @@ k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);
 $('pwM').addEventListener('click',()=>{S.pwMute=!S.pwMute;pwMu();save()});
 let kx=0;addEventListener('keydown',e=>{if(!PW)return;e.stopImmediatePropagation();if(document.activeElement===k&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();kx=Math.max(0,kx+(e.key==='ArrowRight'?26:-26));if(pwSet(kx)){kx=0;pwOff()}}},true)}
 document.addEventListener('visibilitychange',()=>{if(PW)pwLock()});
-if(MOVE&&S.started&&(!off||INLINE||INAPP)){if(annN!==undefined||off)$('popb').insertAdjacentHTML('beforeend','<div class="'+(INLINE||INAPP?'lnM':'')+'" style="margin:10px 10px 0">'+moveH()+'</div>');else pop(moveH()+'<div class="row"><button data-act="closePop">先留在這裡玩</button></div>')}
+if(MOVE&&(S.started||INAPP&&annN!==undefined)&&(!off||INLINE||INAPP)){if(annN!==undefined||off)$('popb').insertAdjacentHTML('beforeend','<div class="'+(INLINE||INAPP?'lnM':'')+'" style="margin:10px 10px 0">'+moveH()+'</div>');else pop(moveH()+'<div class="row"><button data-act="closePop">先留在這裡玩</button></div>')}
 mvIn();
 let last=performance.now(),uiT=0;
 function frame(now){
