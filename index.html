@@ -2781,6 +2781,22 @@ function offline(){/* 12/27 離線只給一點靈石和 1 級藥水，沒有修�
   const h=Math.min(8,secs/3600),st=Math.floor(h*(20+5*S.L)),n=Math.floor(h/2);S.stones+=st;potMig();if(n){potAdd('flask_red_1',n);potAdd('flask_blue_1',n)}
   return{secs,st,n};
 }
+/* 匿名統計：只記次數 */
+(function(){if(location.hostname!=='pangcat-workshop.github.io'||navigator.webdriver)return;
+const L=localStorage,K='xiuxian_st_',U='https://pangcatworkshop.goatcounter.com/count';
+try{L.setItem(K+'t','1');L.removeItem(K+'t')}catch(e){return} /* 不能存的瀏覽器會重複算，所以不記 */
+let busy=false,wait=0,counted=false,last=Date.now();
+/* 一次只送一個（對方限制每秒次數）；收到才記下，失敗 10 分鐘後再試 */
+const send=(p,t,ok)=>{busy=true;const i=new Image();i.onload=()=>{busy=false;try{ok()}catch(e){}};i.onerror=()=>{busy=false;wait=Date.now()+6e5};
+i.src=U+'?p='+p+'&t='+encodeURIComponent(t)+'&e=true&ns=true&rnd='+Math.random().toString(36).slice(2,8)};
+const once=(p,t,k,v)=>L.getItem(K+k)!==v&&(send(p,t,()=>L.setItem(K+k,v)),true);
+const tick=()=>{try{const n=Date.now(),on=S.started&&!tabOff,ms=(+L.getItem(K+'ms')||0)+(on?Math.max(0,Math.min(n-last,12e4)):0);last=n;if(on)L.setItem(K+'ms',ms);
+if(busy||n<wait||tabOff)return;const d=today();
+if(once('visit-today','今天打開遊戲頁的人','vday',d)||once('visit-new','第一次打開遊戲頁的人','vnew','1')||!on)return;
+if(once('play-today','今天有玩的人','day',d)||once('new-player','第一次玩的人','new','1'))return;
+if(!counted)return send('play-count','遊玩次數',()=>{counted=true});
+if(ms>=6e5)send('play-10min','遊玩時間（1 次＝10 分鐘）',()=>L.setItem(K+'ms',Math.max(0,(+L.getItem(K+'ms')||0)-6e5)))}catch(e){}};
+setInterval(tick,1500)})();
 /* 每 10 秒存一次；離開畫面時另外存 */
 let svT=0;
 setInterval(()=>{if(!S.started||tabOff)return;const n=Date.now();if(n-svT>=9900){svT=n;save()}},1000);
