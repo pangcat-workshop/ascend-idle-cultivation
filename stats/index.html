@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#101a18">
+<meta name="apple-mobile-web-app-title" content="修仙人數">
+<link rel="icon" href="../ui/ui_achv.png">
+<link rel="apple-touch-icon" href="../ui/ui_achv.png">
+<title>修仙人數</title>
+<style>
+:root{color-scheme:dark;--bg:#101a18;--panel:#182623;--line:#2c403b;--ink:#eef3ee;--dim:#9db3ab;--jade:#46a883;--gold:#e0b860}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:480px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+header img{width:40px;height:40px;image-rendering:pixelated}
+h1{font-size:20px;margin:0;flex:1}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.5}
+.main{background:#23644e;border-color:var(--jade)}
+.hero{border:1px solid var(--jade);background:var(--panel);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+.hero b{display:block;font-size:64px;line-height:1.1;font-weight:700}
+.hero small,.dim{color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse}
+.sum{background:var(--panel);border-radius:12px;overflow:hidden}
+th,td{padding:12px 10px;text-align:right;border-top:1px solid var(--line);font-weight:400;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{border-top:0;color:var(--dim);font-size:14px;padding-block:8px}
+tbody th{white-space:normal}
+.sum td{font-size:18px;font-weight:600}
+h2{font-size:16px;margin:28px 0 8px}
+#bars{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line)}
+#bars button{flex:1;min-width:0;min-height:0;height:100%;padding:0;border:0;border-radius:4px 4px 0 0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+#bars i{display:block;width:70%;max-width:24px;background:var(--jade);border-radius:4px 4px 0 0}
+#bars button[aria-pressed=true]{background:#ffffff12}
+.ax{display:flex;justify-content:space-between;color:var(--dim);font-size:13px;margin-top:4px}
+#pick{min-height:24px;margin:0 0 8px;font-size:15px}
+details{margin-top:16px}summary{cursor:pointer;min-height:44px;line-height:44px;color:var(--dim)}
+details td,details th{padding:8px 6px;font-size:14px}
+label{display:block;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0b1311;border:1px solid var(--line);border-radius:8px;min-height:48px;padding:0 12px;margin-bottom:12px}
+#msg{border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+footer{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+a{color:#8fd3b8}
+</style>
+</head>
+<body>
+<main>
+<header><img src="../ui/ui_achv.png" alt=""><h1>有多少人在玩</h1><button id="re" hidden>更新</button></header>
+<div id="msg" role="alert" hidden></div>
+
+<form id="login" hidden>
+  <p>第一次使用，請貼上 GoatCounter 的鑰匙。只會存在這個瀏覽器裡，之後打開就直接看到數字。</p>
+  <label for="key">鑰匙</label>
+  <input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+  <button class="main">存起來並打開</button>
+  <p class="dim">鑰匙在 <a href="https://pangcatworkshop.goatcounter.com/user/api" target="_blank" rel="noopener noreferrer">GoatCounter 的 API 頁</a>，按 show 就能複製。</p>
+</form>
+
+<div id="view" hidden>
+  <section class="hero"><span>今天有玩的人</span><b id="now">–</b><small id="cmp"></small></section>
+  <table class="sum"><thead><tr><th></th><th>今天</th><th>累計</th></tr></thead><tbody id="sum"></tbody></table>
+  <h2>最近 14 天，每天有玩的人</h2>
+  <p id="pick" class="dim" aria-live="polite"></p>
+  <div id="bars"></div><div class="ax"><span id="a0"></span><span>今天</span></div>
+  <details><summary>看每天的數字</summary><table><thead><tr><th>日期</th><th>玩的人</th><th>次數</th><th>時間</th></tr></thead><tbody id="days"></tbody></table></details>
+  <footer><span class="dim" id="at"></span><span class="dim">人數是用裝置算的，從 2026/12/30 開始記。</span><button id="out">移除這個瀏覽器的鑰匙</button></footer>
+</div>
+</main>
+<script>
+const $=i=>document.getElementById(i),KEY='pangcat_stats_key',API='https://pangcatworkshop.goatcounter.com/api/v0/stats/hits';
+const DAY=864e5,TZ=8*36e5,ymd=t=>new Date(t+TZ).toISOString().slice(0,10); // 一律用台灣時間分日
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8);
+const dur=n=>{const m=n*10;return m<60?m+' 分':m>=600?Math.round(m/60).toLocaleString('zh-TW')+' 小時':(m%60?Math.floor(m/60)+' 小時 '+m%60+' 分':m/60+' 小時')};
+let key='';try{key=localStorage.getItem(KEY)||''}catch(e){}
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+function screen(){$('login').hidden=!!key;$('view').hidden=true;$('re').hidden=!key}
+async function load(){
+  if(!key)return;$('re').disabled=true;$('re').textContent='讀取中';
+  try{
+    const q=new URLSearchParams({start:'2026-12-29T16:00:00Z',end:new Date(Math.floor(Date.now()/36e5)*36e5+36e5).toISOString().slice(0,19)+'Z',daily:'true',limit:'100'});
+    const r=await fetch(API+'?'+q,{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},cache:'no-store',signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});
+    if(r.status===401||r.status===403){try{localStorage.removeItem(KEY)}catch(e){}key='';screen();say('這把鑰匙不能用。請確認整串都有複製到，而且有勾 Read statistics。');return}
+    if(!r.ok)throw Error(r.status);
+    draw(await r.json());say('');
+  }catch(e){say('現在讀不到數字，請檢查網路，過一下再按「更新」。如果有裝擋廣告的工具，可能是被它擋住了。')}
+  finally{$('re').disabled=false;$('re').textContent='更新'}
+}
+function draw(j){
+  const D={},T={};for(const h of j.hits||[]){T[h.path]=h.count;D[h.path]={};for(const s of h.stats||[])D[h.path][s.day]=s.daily}
+  const now=Date.now(),t=ymd(now),v=(p,d)=>(D[p]||{})[d]||0,sum=p=>T[p]||0,f=n=>n.toLocaleString('zh-TW');
+  $('now').textContent=f(v('play-today',t));
+  $('cmp').textContent=t>'2026-12-30'?'昨天 '+f(v('play-today',ymd(now-DAY)))+' 人':'今天是第一天記錄';
+  $('sum').innerHTML='';
+  for(const[n,a,b]of[['玩過的人',f(v('play-today',t)),f(sum('new-player'))],['遊玩次數',f(v('play-count',t)),f(sum('play-count'))],['遊玩時間',dur(v('play-10min',t)),dur(sum('play-10min'))],['打開遊戲頁的人',f(v('visit-today',t)),f(sum('visit-new'))]]){
+    const r=$('sum').insertRow();[n,a,b].forEach((x,i)=>{const c=document.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=x;r.append(c)})}
+  const ds=[...Array(14)].map((_,i)=>ymd(now-(13-i)*DAY)),mx=Math.max(1,...ds.map(d=>v('play-today',d)));
+  $('a0').textContent=md(ds[0]);$('bars').innerHTML='';
+  const pick=b=>{for(const x of $('bars').children)x.setAttribute('aria-pressed',x===b);$('pick').textContent=b.getAttribute('aria-label')};
+  for(const d of ds){const n=v('play-today',d),b=document.createElement('button'),i=document.createElement('i');b.type='button';
+    b.setAttribute('aria-label',md(d)+'：'+(d<'2026-12-30'?'還沒開始記錄':f(n)+' 人'));i.style.height=n?Math.max(4,n/mx*100)+'%':'0';b.append(i);b.onclick=b.onmouseenter=()=>pick(b);$('bars').append(b)}
+  pick($('bars').lastChild);
+  $('days').innerHTML='';for(const d of ds.slice().reverse()){if(d<'2026-12-30')continue;const r=$('days').insertRow();[md(d),f(v('play-today',d)),f(v('play-count',d)),dur(v('play-10min',d))].forEach(x=>r.insertCell().textContent=x)}
+  $('at').textContent='更新時間：'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+  $('view').hidden=false;
+}
+$('login').onsubmit=e=>{e.preventDefault();key=$('key').value.trim().replace(/^Bearer\s+/i,'');if(!/^[\x21-\x7e]+$/.test(key)){key='';return say('這串看起來不像鑰匙，請再複製一次。')}try{localStorage.setItem(KEY,key)}catch(e){}$('key').value='';say('');screen();load()};
+$('re').onclick=load;
+$('out').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}key='';say('');screen()};
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(key&&Date.now()-hid>6e4)load()}); // 切回來就自動更新
+screen();load();
+</script>
+</body>
+</html>
