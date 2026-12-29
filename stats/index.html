@@ -45,6 +45,11 @@ details td,details th{padding:8px 6px;font-size:14px}
 label{display:block;margin:16px 0 6px}
 input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#0b1311;border:1px solid var(--line);border-radius:8px;min-height:48px;padding:0 12px;margin-bottom:12px}
 #msg{border:1px solid var(--gold);border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:7em 1fr auto;gap:10px;align-items:center;min-height:32px;font-size:15px}
+.row i{display:block;height:12px;background:var(--jade);border-radius:0 4px 4px 0}
+.row span:last-child{text-align:right;min-width:5.5em}.row em{font-style:normal;color:var(--dim);margin-left:6px;font-size:14px}
+h3{font-size:14px;font-weight:400;color:var(--dim);margin:14px 0 4px}
+.none{color:var(--dim);font-size:15px;margin:4px 0}
 footer{margin-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 a{color:#8fd3b8}
 </style>
@@ -69,7 +74,13 @@ a{color:#8fd3b8}
   <p id="pick" class="dim" aria-live="polite"></p>
   <div id="bars"></div><div class="ax"><span id="a0"></span><span>今天</span></div>
   <details><summary>看每天的數字</summary><table><thead><tr><th>日期</th><th>玩的人</th><th>次數</th><th>時間</th></tr></thead><tbody id="days"></tbody></table></details>
-  <footer><span class="dim" id="at"></span><span class="dim">人數是用裝置算的，從 2026/12/30 開始記。</span><button id="out">移除這個瀏覽器的鑰匙</button></footer>
+  <h2>玩到哪裡</h2>
+  <h3>打贏頭目的人</h3><div id="boss"></div>
+  <h3>升到這個境界的人</h3><div id="realm"></div>
+  <h2>還會不會回來玩</h2><div id="back"></div>
+  <h2>從哪裡來的</h2><div id="from"></div>
+  <h2>大家練哪一系</h2><div id="school"></div>
+  <footer><span class="dim" id="at"></span><span class="dim">人數是用裝置算的，從 2026/12/30 開始記。百分比是佔玩過的人；「還會不會回來玩」是佔新玩家。</span><button id="out">移除這個瀏覽器的鑰匙</button></footer>
 </div>
 </main>
 <script>
@@ -106,6 +117,19 @@ function draw(j){
     b.setAttribute('aria-label',md(d)+'：'+(d<'2026-12-30'?'還沒開始記錄':f(n)+' 人'));i.style.height=n?Math.max(4,n/mx*100)+'%':'0';b.append(i);b.onclick=b.onmouseenter=()=>pick(b);$('bars').append(b)}
   pick($('bars').lastChild);
   $('days').innerHTML='';for(const d of ds.slice().reverse()){if(d<'2026-12-30')continue;const r=$('days').insertRow();[md(d),f(v('play-today',d)),f(v('play-count',d)),dur(v('play-10min',d))].forEach(x=>r.insertCell().textContent=x)}
+  // 橫條：[名稱,人數,分母]；分母是 0 就不寫百分比
+  const rows=(id,a,none)=>{const e=$(id);e.innerHTML='';if(none&&!a.some(x=>x[1])){const p=document.createElement('p');p.className='none';p.textContent=none;e.append(p);return}
+    const m=Math.max(1,...a.map(x=>x[2]||x[1]));for(const[n,c,b]of a){const w=document.createElement('div'),l=document.createElement('span'),k=document.createElement('span'),i=document.createElement('i'),v=document.createElement('span');w.className='row';l.textContent=n;i.style.width=c?Math.max(1,Math.min(100,c/(b||m)*100))+'%':'0';k.append(i);v.textContent=f(c)+' 人';if(b){const q=document.createElement('em');q.textContent=Math.round(c/b*100)+'%';v.append(q)}w.append(l,k,v);e.append(w)}};
+  const all=sum('new-player');
+  rows('boss',[['竹魅','zhumei'],['柳娘','liuniang'],['花神殘魂','huashen'],['翁仲','wengzhong']].map(x=>[x[0],sum('boss-'+x[1]),all]));
+  rows('realm',['築基','金丹','元嬰','化神','煉虛'].map((x,i)=>[x,sum('realm-'+(i+1)),all]).concat([['試玩圓滿',sum('demo-end'),all]]));
+  const FN={reddit:'Reddit',threads:'Threads',ig:'Instagram',fb:'Facebook',line:'LINE',x:'X',discord:'Discord',youtube:'YouTube',bahamut:'巴哈姆特',ptt:'PTT',itch:'itch.io',claude:'Claude 連結',google:'Google',other:'其他網站',direct:'直接打開',old:'原本就在玩'};
+  rows('from',Object.keys(FN).map(k=>[FN[k],sum('from-'+k),all]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),'還沒有資料');
+  rows('school',[['劍','sword'],['刀','blade'],['槍','spear'],['金','metal'],['水','water'],['火','fire']].map(x=>[x[0],sum('school-'+x[1]),all]).sort((a,b)=>b[1]-a[1]),'還沒有資料');
+  // 回來的比例：只算已經過完的日子，分母是那些天之前第一次玩的新玩家（不含原本就在玩的人）
+  const upto=(p,d)=>Object.entries(D[p]||{}).reduce((a,[k,n])=>a+(k<=d?n:0),0),newbie=d=>Object.keys(FN).filter(k=>k!=='old').reduce((a,k)=>a+upto('from-'+k,d),0),yd=ymd(now-DAY);
+  $('back').innerHTML='';const bk=[['隔天','back-1',1],['第 7 天','back-7',7]].map(([n,p,g])=>[n,upto(p,yd),newbie(ymd(now-(g+1)*DAY))]);
+  rows('back',bk.filter(x=>x[2]));for(const x of bk)if(!x[2]){const p=document.createElement('p');p.className='none';p.textContent=x[0]+'：還要再等幾天才有數字';$('back').append(p)}
   $('at').textContent='更新時間：'+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
   $('view').hidden=false;
 }
