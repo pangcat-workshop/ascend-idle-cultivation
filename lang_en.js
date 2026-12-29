@@ -1996,6 +1996,8 @@ window.LGD={
 "左邊的任務框會列出全部突破素材和修為。": "The quest box on the left lists every breakthrough material and your cultivation.",
 "裝備暫時沒有需求，拿到就能穿。": "Gear has no requirements for now, so you can wear anything you find.",
 "-修為 ¤%": "-Cultivation {1}%",
+"你現在在 App 內建的瀏覽器裡玩，進度可能會不見。請到「設定」複製存檔碼，按右上角的「⋯」改用瀏覽器開啟，再貼上存檔碼。": "You are playing in an app's built-in browser, so progress may be lost. Copy your save code in Settings, tap \"⋯\" at the top right to open your browser, then paste the code there.",
+"請先按右上角的「⋯」，選擇用瀏覽器開啟，再開始玩。在 App 內建的瀏覽器裡，進度可能會不見。": "Before you start, tap \"⋯\" at the top right and open this page in your browser. Progress may be lost in an app's built-in browser.",
 "煉氣期": "Qi Refining",
 "煉氣圓滿": "Qi Refining Peak",
 "煉氣初期": "Early Qi Refining",

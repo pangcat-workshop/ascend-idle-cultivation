@@ -537,7 +537,7 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .en .toast{white-space:normal;width:max-content;max-width:min(330px,86%);text-align:center;box-sizing:border-box}
 .en #mini #mmName{font-size:9px;letter-spacing:0}
 </style>
-<script src="lang_en.js?v=11"></script>
+<script src="lang_en.js?v=12"></script>
 <script>
 /* ================= 語言 ================= */
 (function(){const KEY='xiuxian_lang',HAN=/[\u3400-\u9fff]/,FW=/[\u3400-\u9fff，。：（）「」、！？；＋％～]/,SAVE='xiuxian_portrait_v1';
@@ -2791,7 +2791,7 @@ addEventListener('pagehide',()=>{if(S.started)save()});
 
 /* ================= 搬家：把進度帶到自己的網址 ================= */
 const WEB='';
-const FRAMED=(()=>{try{return self!==top}catch(e){return true}})(),INLINE=!FRAMED&&/\bLine\//.test(navigator.userAgent),MOVE=INLINE||!!WEB&&FRAMED,DEST=INLINE?location.origin+location.pathname+'?openExternalBrowser=1&t='+Date.now():WEB;
+const FRAMED=(()=>{try{return self!==top}catch(e){return true}})(),INLINE=!FRAMED&&/\bLine\//.test(navigator.userAgent),INAPP=!FRAMED&&!INLINE&&/Barcelona|Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent),MOVE=INLINE||INAPP||!!WEB&&FRAMED,DEST=INLINE?location.origin+location.pathname+'?openExternalBrowser=1&t='+Date.now():WEB;
 const b64=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const pipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(T)).arrayBuffer());
 async function packSave(){const u=new TextEncoder().encode(JSON.stringify(S));try{return'z'+b64(await pipe(u,new CompressionStream('deflate-raw')))}catch(e){return'p'+b64(u)}}
@@ -2799,7 +2799,7 @@ async function unpackSave(t){let u=Uint8Array.from(atob(t.slice(1).replace(/-/g,
 const okSave=o=>!!(o&&typeof o==='object'&&o.started&&typeof o.L==='number'&&Array.isArray(o.bag)&&o.eq);
 const oldCode=t=>JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s+/g,'')))));
 function takeSave(o){loadInto(o);S.started=true;bootSave();closePop();closeDlg();save();toast('進度已經帶過來了')}
-const moveH=()=>INLINE?'<p style="border:1px solid var(--jade);padding:6px 8px">'+(S.started?'你現在在 LINE 裡玩，進度只留在 LINE。按下面的按鈕，會用手機瀏覽器打開，進度一起帶過去。':'你現在在 LINE 裡，請改用手機瀏覽器玩，進度才會留在瀏覽器。')+'</p><div class="row"><a class="mvA" href="'+DEST+'">'+(S.started?'帶著進度到瀏覽器':'用瀏覽器打開')+'</a></div>'+(S.started?'<p class="note" style="color:#ccc">沒有反應的話，到「設定」複製存檔碼，再貼到瀏覽器裡。</p>':''):MOVE?'<p style="border:1px solid var(--jade);padding:6px 8px">遊戲有新的網址了，在那裡離開再回來，進度會留在裝置上。按下面的按鈕，現在的進度會一起帶過去。</p><div class="row"><a class="mvA" target="_blank" rel="noopener" href="'+WEB+'">帶著進度到新網址</a></div>':'';
+const moveH=()=>INAPP?'<p style="border:1px solid var(--jade);padding:6px 8px">'+(S.started?'你現在在 App 內建的瀏覽器裡玩，進度可能會不見。請到「設定」複製存檔碼，按右上角的「⋯」改用瀏覽器開啟，再貼上存檔碼。':'請先按右上角的「⋯」，選擇用瀏覽器開啟，再開始玩。在 App 內建的瀏覽器裡，進度可能會不見。')+'</p>':INLINE?'<p style="border:1px solid var(--jade);padding:6px 8px">'+(S.started?'你現在在 LINE 裡玩，進度只留在 LINE。按下面的按鈕，會用手機瀏覽器打開，進度一起帶過去。':'你現在在 LINE 裡，請改用手機瀏覽器玩，進度才會留在瀏覽器。')+'</p><div class="row"><a class="mvA" href="'+DEST+'">'+(S.started?'帶著進度到瀏覽器':'用瀏覽器打開')+'</a></div>'+(S.started?'<p class="note" style="color:#ccc">沒有反應的話，到「設定」複製存檔碼，再貼到瀏覽器裡。</p>':''):MOVE?'<p style="border:1px solid var(--jade);padding:6px 8px">遊戲有新的網址了，在那裡離開再回來，進度會留在裝置上。按下面的按鈕，現在的進度會一起帶過去。</p><div class="row"><a class="mvA" target="_blank" rel="noopener" href="'+WEB+'">帶著進度到新網址</a></div>':'';
 /* 連結要先備好，按下去才不會被瀏覽器當成彈出視窗擋掉 */
 async function mvLink(){const a=document.querySelectorAll('.mvA');if(!a.length||!S.started)return;const h=DEST+'#m='+await packSave();a.forEach(x=>x.href=h)}
 if(MOVE){setInterval(mvLink,2000);document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.mvA'))save()},true)}
@@ -2852,7 +2852,7 @@ k.addEventListener('pointerup',up);k.addEventListener('pointercancel',up);
 $('pwM').addEventListener('click',()=>{S.pwMute=!S.pwMute;pwMu();save()});
 let kx=0;addEventListener('keydown',e=>{if(!PW)return;e.stopImmediatePropagation();if(document.activeElement===k&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();kx=Math.max(0,kx+(e.key==='ArrowRight'?26:-26));if(pwSet(kx)){kx=0;pwOff()}}},true)}
 document.addEventListener('visibilitychange',()=>{if(PW)pwLock()});
-if(MOVE&&S.started&&(!off||INLINE)){if(annN!==undefined||off)$('popb').insertAdjacentHTML('beforeend','<div class="'+(INLINE?'lnM':'')+'" style="margin:10px 10px 0">'+moveH()+'</div>');else pop(moveH()+'<div class="row"><button data-act="closePop">先留在這裡玩</button></div>')}
+if(MOVE&&S.started&&(!off||INLINE||INAPP)){if(annN!==undefined||off)$('popb').insertAdjacentHTML('beforeend','<div class="'+(INLINE||INAPP?'lnM':'')+'" style="margin:10px 10px 0">'+moveH()+'</div>');else pop(moveH()+'<div class="row"><button data-act="closePop">先留在這裡玩</button></div>')}
 mvIn();
 let last=performance.now(),uiT=0;
 function frame(now){
