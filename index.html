@@ -427,7 +427,7 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .spOff{filter:grayscale(1) brightness(.75);cursor:default!important;position:relative}.spW .fxT{bottom:80px!important}.land .spA .fxT{top:14px!important;gap:5px!important}
 [data-attr]{flex:none!important;width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0;font-size:0!important;display:grid!important;place-items:center}[data-attr]::before{content:'';width:14px;height:14px;background:linear-gradient(#fff3d6,#fff3d6) center/14px 2px no-repeat,linear-gradient(#fff3d6,#fff3d6) center/2px 14px no-repeat;filter:drop-shadow(1px 1px 0 #3a1c0a)}
 .nsb{display:flex;gap:4px;flex:none}.nsb button{white-space:nowrap}html.en #app:not(.land) .nsb button{font-size:11px;padding-left:2px;padding-right:2px}.nmul .bag>.slot:not([data-nx]):not(:empty){opacity:.35;pointer-events:none}.slot.npk{position:relative;outline:2px solid #59f0a8;outline-offset:-1px}.slot.npk::after{content:'✓';position:absolute;right:1px;bottom:1px;width:16px;height:16px;line-height:16px;text-align:center;font-size:13px;color:#fff;background:#1f8a5c;border:1px solid #d9ffe9;z-index:3}
-#dlg #dclose{width:42px;height:42px;min-width:0;min-height:0!important;padding:0!important;border:0;border-image:none;background:url(ui/v4/B6.png) center/100% 100% no-repeat;font-size:0;color:transparent;text-shadow:none;margin:0}#popb .rx{width:42px;height:42px;min-width:0;min-height:0!important;padding:0!important;border:0;border-image:none;background:url(ui/v4/B6.png) center/100% 100% no-repeat;font-size:0;color:transparent;text-shadow:none;margin:0 0 0 auto!important;flex:none}.conb:has(.rx){grid-template-columns:1fr 1fr 42px;align-items:center}.conb:has(.rx) .pri{grid-column:1/-1;order:-1}#popb .foxW .rx{position:absolute;right:8px;bottom:8px}#popb .annW .fxB{left:auto!important;right:0;bottom:0;width:58px;height:58px}#popb .annW .fxB .rx{width:42px;height:42px}
+.bql,.bql>span{display:block}.bql>.ok{opacity:.55}#dlg #dclose{width:42px;height:42px;min-width:0;min-height:0!important;padding:0!important;border:0;border-image:none;background:url(ui/v4/B6.png) center/100% 100% no-repeat;font-size:0;color:transparent;text-shadow:none;margin:0}#popb .rx{width:42px;height:42px;min-width:0;min-height:0!important;padding:0!important;border:0;border-image:none;background:url(ui/v4/B6.png) center/100% 100% no-repeat;font-size:0;color:transparent;text-shadow:none;margin:0 0 0 auto!important;flex:none}.conb:has(.rx){grid-template-columns:1fr 1fr 42px;align-items:center}.conb:has(.rx) .pri{grid-column:1/-1;order:-1}#popb .foxW .rx{position:absolute;right:8px;bottom:8px}#popb .annW .fxB{left:auto!important;right:0;bottom:0;width:58px;height:58px}#popb .annW .fxB .rx{width:42px;height:42px}
 .fxB{position:absolute;left:8px;bottom:8px;display:flex;gap:6px}.foxW .fxB>*{margin:0!important;background:none;border:6px solid transparent;border-width:6px 7px;border-image:url(ui/v4/B13g.png) 20 24 fill stretch;border-radius:0;color:#f4fff8;font-weight:400;text-shadow:0 1px 0 #0b3a2c;box-sizing:border-box;height:36px;min-height:0!important;padding:0!important;width:94px;display:flex;align-items:center;justify-content:center;font-size:14px;white-space:nowrap}
 .land .pop .dbox:has(.foxW){width:500px;max-width:none}.land .foxW{height:280px}.land .fxH{width:350px;height:58px;margin-left:-175px;top:-52px;font-size:20px;line-height:20px}.land .fxT{left:20px;top:16px;bottom:56px;font-size:17px;line-height:25px;gap:11px}.land .foxW.annW{height:210px}.land .foxW.newsW{height:min(420px,calc(100vh - 110px))}.land .newsW .fxT{line-height:24px}.land .newsW .fxT p{font-size:16px;line-height:26px}.land .nws{font-size:16px;line-height:24px}.land .nws li::before{top:10px}.land .nws h4{font-size:17px}.land .nws h3{font-size:19px}.land .annW .fxT{font-size:17px;line-height:29px}.land .fxB{left:16px;bottom:12px}.land .foxW .fxB>*{width:112px;height:38px;font-size:15px}
 #spon:not([hidden])~.svTip{bottom:141px}
@@ -537,7 +537,7 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .en .toast{white-space:normal;width:max-content;max-width:min(330px,86%);text-align:center;box-sizing:border-box}
 .en #mini #mmName{font-size:9px;letter-spacing:0}
 </style>
-<script src="lang_en.js?v=10"></script>
+<script src="lang_en.js?v=11"></script>
 <script>
 /* ================= 語言 ================= */
 (function(){const KEY='xiuxian_lang',HAN=/[\u3400-\u9fff]/,FW=/[\u3400-\u9fff，。：（）「」、！？；＋％～]/,SAVE='xiuxian_portrait_v1';
@@ -935,7 +935,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const realmOf=L=>Math.floor(L/3);
 const realmName=L=>REALMS[Math.min(5,realmOf(L))]+STAGE[L%3];
 const EXPH=[1.7,3.2,4.8,7.6,11.5,16.5]/* 12/27 依實際戰鬥模擬調高，整段約 33～45 小時 */,xpKill=M=>10*1.35**M;
-const expNeed=L=>Math.floor(xpKill(L)*1200*EXPH[Math.min(5,realmOf(L))]/(3+(L%3)));
+const expNeed=L=>Math.floor(xpKill(L)*600*EXPH[Math.min(5,realmOf(L))]/(3+(L%3)));
 const skRaw=k=>S.sk[k]||0;
 const wkOf=it=>it?(it.wk||(/刀/.test(it.name)?'blade':'sword')):null;
 const curWpn=()=>S.eq&&S.eq.weapon?wkOf(S.eq.weapon):null;
@@ -1012,7 +1012,7 @@ const __wzImg=new Image();for(const o of __BAMBOO4.objs)if(o[4]>=573&&o[4]<700&&
 const __WZBACKPT={k:'back',x:37.4*T,y:3.1*T,label:'返回遺跡2'},__WZPT={k:'summon',icon:'boss',x:637,y:967,rx:100,ry:60,label:'喚醒翁仲',noDraw:1};
 function __wzPts(){return W.wz?[__WZBACKPT]:[__WZBACKPT,__WZPT]}
 function __wzStart(){if(MAP!==__BAMBOO4||W.wz||W.dead>0)return;if(sumLeft()<1){if((S.sum.x||0)<SUM.max){toast('今天的召喚次數用完了');jadeAsk('sum')}else toast('今天的召喚次數用完了，明天再來');return}S.sum.n++;save();const M=Math.max(0,S.L);
-  const m=Object.assign({id:mid++,key:'mon_wengzhong',name:'翁仲',elite:false,lvl:M,el:'土',x:WZFX,y:WZFY,boss:false,wz:1,aggro:true,atkT:0,stun:0,dying:0,wT:1,wx:0,wy:0,face:-1,hit:0,bodySz:4},monStats(M,false,false));m.hp*=4;m.max*=4;m.atk*=4;m.matk*=4;m.def*=1.3;m.mdef*=1.3;
+  const m=Object.assign({id:mid++,key:'mon_wengzhong',name:'翁仲',elite:false,lvl:M,el:'土',x:WZFX,y:WZFY,boss:false,wz:1,aggro:true,atkT:0,stun:0,dying:0,wT:1,wx:0,wy:0,face:-1,hit:0,bodySz:4},monStats(M,false,false));m.hp*=4*ALL_HP;m.max*=4*ALL_HP;m.atk*=4*ALL_ATK;m.matk*=4*ALL_ATK;m.def*=1.3;m.mdef*=1.3;
   if(!EL.includes(m.el))m.el=pick(EL);W.wz={ph:'wake',t:0,m,r:[],d:[],e:[]};dirty.ui=1}
 const __wzShake=(a,t)=>{if(S.shake){W.shake=Math.max(W.shake,t);W.shA=a}};
 function __wzRock(z,x,y,h,n,sp,up){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=sp*(.3+Math.random());z.r.push({x:x+rnd(-14,14),y,h:Math.max(1,h+rnd(-14,14)),vx:Math.cos(a)*v,vy:Math.sin(a)*v*.5,vh:up*(.4+Math.random()),s:rnd(2,8),a:Math.random()*6,va:rnd(-9,9),c:pick(['#8a877a','#6d6b61','#a5a193','#55534b']),t:0,life:rnd(1.1,2.2)})}}
@@ -1436,9 +1436,10 @@ function gearSum(){const G={burn:0,chill:0,cc:0,atk:0,matk:0,hp:0,def:0,mdef:0,m
   if(setOn('sx',2))G.find+=15;if(setOn('sx',3))G.xp+=10;return G}
 /* 需求：灰藍金需求等級＝品級；金裝需主屬性約全專精的 50%；套裝、橘裝不分等級，需約 75% */
 const REQK={weapon:'str',fabao:'spi',top:'con',pants:'con',belt:'con',glove:'agi',shoe:'agi'};
-function reqOf(it){if(!it.v3)return{L:0};const rk=it.set?SETS[it.set].rk:it.uq?UNIQ[it.uq].rk:(it.t==='weapon'&&it.wk==='sword')?'agi':REQK[it.t];
+const REQ_ON=false;
+function reqOf(it){if(!REQ_ON||!it.v3)return{L:0};const rk=it.set?SETS[it.set].rk:it.uq?UNIQ[it.uq].rk:(it.t==='weapon'&&it.wk==='sword')?'agi':REQK[it.t];
   if(it.rar>=3)return{L:0,k:rk,v:rk?Math.floor(.75*(10+7*S.L)):0};const L=it.lvl||0;return{L,k:rk,v:rk&&it.rar===2?Math.floor(.5*(10+7*L)):0}}
-function canWear(it){if(!it.v3)return true;const r=reqOf(it);return S.L>=r.L&&(!r.v||attrV(r.k)>=r.v)}
+function canWear(it){if(!REQ_ON||!it.v3)return true;const r=reqOf(it);return S.L>=r.L&&(!r.v||attrV(r.k)>=r.v)}
 function stats(){
   const L=S.L,rm=RM(L),G=gearSum(),ag=setOn('zy',2)?1.08:1;
   const s=EFF(attrV('str')),a=EFF(attrV('agi'))*ag,c=EFF(attrV('con')),w=EFF(attrV('spi'));
@@ -1498,9 +1499,16 @@ function lootItem(m){const tb=TBOSS(m.key),R=LOOT[tb?'boss':m.elite?'elite':'mob
 function migrateV3(){const conv=it=>{if(!it||it.v3)return it;const n=genItem(S.L,Math.min(2,it.rar||0),it.t==='fabao'||ITEMT[it.t]?it.t:null);if(it.t==='weapon'){n.wk=OPEN_BODY.includes(wkOf(it))?wkOf(it):'sword';const L=EQDB[n.wk];n.name=L?L[n.rar][n.ic]:n.name}return n};
   S.bag=S.bag.map(conv).filter(Boolean);for(const k in S.eq)S.eq[k]=conv(S.eq[k])}
 const slotsFor=t=>SLOTS.filter(s=>s[1]===t).map(s=>s[0]);
-function bestSlot(it){const ks=slotsFor(it.t);let k=ks.find(x=>!S.eq[x]);if(!k)k=ks.reduce((a,b)=>itemScore(S.eq[a])<=itemScore(S.eq[b])?a:b);return k}
-function isUp(it){if(!canWear(it))return false;if(it.t==='weapon'&&S.eq.weapon&&wkOf(it)!==wkOf(S.eq.weapon))return false;const k=bestSlot(it);return !S.eq[k]||itemScore(it)>itemScore(S.eq[k])*1.0001}
+const eqSc=k=>S.eq[k]?canWear(S.eq[k])?itemScore(S.eq[k]):-1:-2;
+function bestSlot(it){const ks=slotsFor(it.t);return ks.reduce((a,b)=>eqSc(a)<=eqSc(b)?a:b)}
+function isUp(it){if(!canWear(it))return false;if(it.t==='weapon'&&S.eq.weapon&&wkOf(it)!==wkOf(S.eq.weapon))return false;const k=bestSlot(it);const c=eqSc(k);return c<0||itemScore(it)>c*1.0001}
 function equip(it){if(!canWear(it)){const r=reqOf(it);toast(r.L>S.L?`需要等級 ${r.L+1}`:`需要${ATTR[r.k].n} ${r.v}`);return}const k=bestSlot(it),old=S.eq[k];S.bag=S.bag.filter(x=>x.id!==it.id);S.eq[k]=it;if(old){if(S.bag.length>=bagN()&&old.t!=='weapon'){S.stones+=sellVal(old);S.st.sold++}else S.bag.push(old)}recalc();dirty.ui=1}
+function fitGear(){
+  for(const k in S.eq){const o=S.eq[k];if(!o||canWear(o))continue;const L=S.bag.filter(x=>x.t===o.t&&isUp(x)).sort((a,b)=>itemScore(b)-itemScore(a))[0];
+    if(o.t==='weapon'){if(!L)continue;o.off=1;equip(L)} /* 沒有同類兵器可換就先留在手上（沒有效果），免得完全不能打 */
+    else{o.off=1;S.eq[k]=null;S.bag.push(o);if(L&&S.autoEquip)equip(L);recalc()}
+    toast('屬性不足，卸下 '+o.name);dirty.ui=1}
+  if(S.autoEquip)for(const x of S.bag.filter(x=>x.off))if(isUp(x)){delete x.off;equip(x);toast('穿戴 '+RAR[x.rar].n+'·'+x.name)}}
 function unequip(k){if(S.eq[k]&&S.bag.length<gearN()){S.bag.push(S.eq[k]);S.eq[k]=null;recalc();dirty.ui=1}}
 function sell(it){S.bag=S.bag.filter(x=>x.id!==it.id);S.stones+=sellVal(it);S.st.sold++;dayAdd('sell');dirty.ui=1}
 function gainItem(it){eqCollect(it);
@@ -1671,7 +1679,7 @@ function __bossDraw(c,ox,oy,t){
       for(let i=0;i<4;i++){const q=(t*(po?.7:1.2)+i/4+p.t*.1)%1;c.globalAlpha=1-q;c.fillStyle='#000';const xx=Math.round(px+Math.sin(i*2.3+p.t)*10),yy=Math.round(po?py-8-q*40:py-38+q*34);c.fillRect(xx-1,yy-1,po?6:4,po?6:6);c.fillStyle=po?'#c88af8':'#ff3a4a';c.fillRect(xx,yy,po?4:2,po?4:4)}}
     c.restore()}
 }
-const ELITE_P=.04,MOB_HP=.75,MOB_ATK=.7;/* 12/29 使用者：全遊戲精英少一點（原 10%）；第一張地圖宗門的怪簡單一點（血、攻倍率，原 1、1），其他地圖不變 */
+const ELITE_P=.04,MOB_HP=.7,MOB_ATK=.35,ALL_HP=.75,ALL_ATK=.6;/* ALL_＝全部地圖含頭目 *//* 12/29 使用者：全遊戲精英少一點（原 10%）；第一張地圖宗門的怪簡單一點（血、攻倍率，原 1、1），其他地圖不變 */
 const MON_EL={mon_rat:'土',mon_snake:'木',mon_sun:'木',mon_willow:'木',mon_firefly:'火',mon_toad:'水',mon_flower:'木',mon_butterfly:'金',mon_fox:'火',mon_stoneboy:'土',mon_zhenmu:'金',mon_bixi:'水',mon_zhumei:'木',mon_liuniang:'木',mon_huashen:'木',mon_wengzhong:'土'};
 function spawnMon(){
   let tile,tries=0;
@@ -1684,7 +1692,7 @@ function spawnMon(){
   else{const big=MON_BIG.includes(key);/* 12/25 使用者定：一般 0.8～1.2、精英 1.3；大型一般 1.5～1.8、精英 2，數值跟著倍率 */
     m.sc=big?(elite?2:1.5+Math.random()*.3):(elite?1.3:.8+Math.random()*.4);m.hp*=m.sc;m.max*=m.sc;m.atk*=m.sc;m.matk*=m.sc;m.mp*=m.sc;m.mpMax*=m.sc;if(!MAP.sub){m.hp*=MOB_HP;m.max*=MOB_HP;m.atk*=MOB_ATK;m.matk*=MOB_ATK}}
   if(M<3){const k=[.6,.75,.9][M];m.atk*=k;m.matk*=k}/* 開局讓新玩家有時間拿裝備 */
-  __unstick(m);W.mons.push(m);return m;
+  m.hp*=ALL_HP;m.max*=ALL_HP;m.atk*=ALL_ATK;m.matk*=ALL_ATK;__unstick(m);W.mons.push(m);return m;
 }
 function enterArea(i){S.area=i;MAP=MAPS[i];W.mons=[];W.drops=[];W.proj=[];W.zones=[];W.bossT=0;placePlayer();for(let k=0;k<40;k++)spawnMon();dirty.ui=1;toast('進入 '+AREAS[i].n);if(i===0)autoStop('回到宗門')}
 const elMult=(a,d)=>KE[a]===d?P.counter:KE[d]===a?.7:1;
@@ -1744,7 +1752,7 @@ function killMon(m){
   if(Math.random()<.07){potAdd(potRand(),1);W.drops.push({x:m.x,y:m.y,c:'#e0503a',t:0})}
   S.mp=Math.min(P.mp,S.mp+P.mp*.04);
 }
-function dropItem(it,m){__snd(it.rar>=2?'rare':'item');W.drops.push({x:m.x+rnd(-10,10),y:m.y,c:RAR[it.rar].c,t:0});gainItem(it)}
+function dropItem(it,m){__snd(it.rar>=3?'rare':'item');W.drops.push({x:m.x+rnd(-10,10),y:m.y,c:RAR[it.rar].c,t:0});gainItem(it)}
 function gainExp(x){
   S.exp+=x;
   for(;;){const need=expNeed(S.L);if(S.exp<need)break;if(S.L%3===2||S.L>=MAXL){S.exp=need;break}
@@ -1928,7 +1936,7 @@ function step(dt){
 
 /* ================= 12/27 收尾：突破任務、每日除妖、仙玉、煉丹 =================
    數值都集中在這裡。突破任務：到每境後期→掌門接→打素材＋頭目→修為圓滿後按「突破」 */
-const BOSS_NEED=1000,MAT_RATE=.08;
+const BOSS_NEED=500,MAT_RATE=.15;
 const BQ={
   2:{m:[['竹鼠牙',10,'mon_rat'],['青蛇膽',5,'mon_snake']]},
   5:{m:[['竹魅心節',1,'mon_zhumei'],['筍衣',10,'mon_sun']]},
@@ -1992,10 +2000,9 @@ function hudQuest(){
   if(S.end)return '<b>試玩圓滿</b>第二章敬請期待';
   if(!bqDef())return `<b>修煉</b>-修煉到${REALMS[realmOf(S.L)]}後期`;
   if(!bqOn())return `<b>${bqNext(S.L)}</b><span class="jade">回宗門找掌門接任務</span>`;
-  if(bqDone())return `<b>${bqNext(S.L)}</b>${canBreak()?'<span class="jade">可以突破了！</span>':'-等修為圓滿'}`;
-  const here=MAP.sub&&mapBoss(MAP.sub),bm=here&&bqDef().m.find(a=>a[2]===here&&bqGot(a[0])<a[1]);
-  if(bm)return `<b>${bqNext(S.L)}</b>-${MONN[here]} ${S.mk[MAP.sub]>=BOSS_NEED?'已現身':(S.mk[MAP.sub]||0)+'/'+BOSS_NEED}`;
-  const a=bqDef().m.find(a=>bqGot(a[0])<a[1]&&monMaps(a[2]).includes(MAP.sub||'宗門'))||bqDef().m.find(a=>bqGot(a[0])<a[1]);return `<b>${bqNext(S.L)}</b>-${a[0]} ${bqGot(a[0])}/${a[1]}`}
+  if(canBreak())return `<b>${bqNext(S.L)}</b><span class="jade">可以突破了！</span>`;
+  const here=MAP.sub&&mapBoss(MAP.sub);
+  return `<b>${bqNext(S.L)}</b><span class="bql">`+bqDef().m.map(a=>{const g=bqGot(a[0]),ok=g>=a[1];return `<span${ok?' class="ok"':''}>${!ok&&a[2]===here?`-${MONN[here]} ${S.mk[MAP.sub]>=BOSS_NEED?'已現身':(S.mk[MAP.sub]||0)+'/'+BOSS_NEED}`:`-${a[0]} ${g}/${a[1]}`}</span>`}).join('')+(x=>`<span${x>99?' class="ok"':''}>-修為 ${x}%</span>`)(Math.min(100,Math.floor(S.exp/expNeed(S.L)*100)))+'</span>'}
 /* 大地圖上方的頭目進度 */
 function mapNote(){const b=MAP.sub&&mapBoss(MAP.sub);if(MAP===__BAMBOO4)return `翁仲沉睡在石像裡，今日還能喚醒 ${sumLeft()} 次`;if(!b)return '點右下角按鈕可以放大、縮小';
   return !bossCounts(b)?`${MONN[b]}：接到需要牠的突破任務後開始計算`:bossDue()?`${MONN[b]} 已經現身`:`${MONN[b]}：再擊殺 ${BOSS_NEED-(S.mk[MAP.sub]||0)} 隻妖獸就會現身`}
@@ -2443,7 +2450,7 @@ function statLines(it,cmp){if(!it.v3)return '<p class="note">舊版裝備</p>';
   let h=ln(it.main,1)+(it.aff||[]).map(a=>ln(a)).join('');
   if(it.set){const st=SETS[it.set],n=setCount(it.set);h+=`<div class="note" style="margin-top:6px;color:#5fd16a">${st.n}（${n}/${st.pc.length}）</div>`+Object.entries(st.b).map(([k,v])=>`<div class="note" style="margin:0;color:${n>=+k?'#5fd16a':'#7a8088'}">${k} 件：${v}</div>`).join('')}
   if(it.uq){h+=`<div class="note" style="margin-top:6px;color:#ff8a3a">唯一：${UNIQ[it.uq].fx}</div><div class="note" style="margin:0">掉落：${(MONN[UNIQ[it.uq].boss]||'頭目')}</div>`}
-  const r=reqOf(it);if(r.L||r.v)h+=`<div class="note" style="margin-top:4px;color:${canWear(it)?'#9aa4ad':'var(--cin)'}">需求：${r.L?'等級 '+(r.L+1)+' ':''}${r.v?ATTR[r.k].n+' '+r.v:''}${canWear(it)?'':'（未達到，裝備沒有效果）'}</div>`;
+  const r=reqOf(it);if(r.L||r.v)h+=`<div class="note" style="margin-top:4px;color:${canWear(it)?'#9aa4ad':'var(--cin)'}">需求：${r.L?'等級 '+(r.L+1)+' ':''}${r.v?ATTR[r.k].n+' '+r.v:''}${canWear(it)?'':'（未達到，不能穿）'}</div>`;
   if(cmp&&cmp.v3){const d=itemScore(it)-itemScore(cmp);h+=`<div class="note" style="margin-top:2px">評分 ${Math.round(itemScore(it))}（${d>=0?'+':''}${Math.round(d)}）</div>`}
   return h}
 function showItem(){
@@ -2451,7 +2458,7 @@ function showItem(){
   const cmp=sel.w==='bag'?S.eq[bestSlot(it)]:null,rel=it.el===S.root?'同屬靈根':SHENG[it.el]===S.root?`${it.el}生${S.root}・相生`:'';
   pop(`<div style="display:flex;gap:10px;align-items:center"><div class="slot" data-r="${it.rar}" style="width:48px;border-color:${RAR[it.rar].c}">${itemIcon(it)}</div><div><div class="big" style="color:${RAR[it.rar].c}">${esc(it.name)}</div><div class="note" style="margin:0">${RAR[it.rar].n} · ${ITEMT[it.t].n}${it.t==='weapon'?'（'+SECTS[wkOf(it)].n+'）':''}${it.rar<3?' · 品級 '+((it.lvl||0)+1):''}</div></div></div>
    <div style="margin-top:8px">${statLines(it,cmp)}</div>${cmp?`<p class="note">評分括號內為與「${esc(cmp.name)}」相比</p>`:''}
-   <div class="row">${sel.w==='bag'?`<button class="pri" data-act="equip">穿戴</button>`:`<button data-act="unequip" ${S.bag.length>=gearN()?'disabled':''}>卸下</button>`}<button class="rx" data-act="closePop">關閉</button></div>`);
+   <div class="row">${sel.w==='bag'?`<button ${canWear(it)?'class="pri"':'disabled'} data-act="equip">穿戴</button>`:`<button data-act="unequip" ${S.bag.length>=gearN()?'disabled':''}>卸下</button>`}<button class="rx" data-act="closePop">關閉</button></div>`);
 }
 /* 五行圖：外圈箭頭＝相生，裡面的星形＝相剋；數字取自 elemDmg（兩系搭配）與 spElMult（打妖獸） */
 function wxSvg(){const O=['木','火','土','金','水'],P5=O.map((_,i)=>{const a=(-90+i*72)*Math.PI/180;return[150+100*Math.cos(a),128+100*Math.sin(a)]}),R5=23;
@@ -2821,7 +2828,7 @@ if(!S.started)startPop();
 else if(off)pop(`<div class="big gold">歡迎回來</div><p>你離開了 ${off.secs>=7200?Math.floor(off.secs/3600)+' 小時':Math.floor(off.secs/60)+' 分鐘'}，帶回一點東西。</p><div class="lst"><div>靈石<b class="gold">+${fmt(off.st)}</b></div>${off.n?`<div>1 級回血、回魔藥水<b>各 ${off.n} 瓶</b></div>`:''}</div><div class="row"><button class="pri" data-act="closePop">收下</button></div>`);
 /* 進遊戲公告：按「知道了」之後，再接原本的開場或離線視窗。維修結束把 ANN 改成空字串 */
 const ANN='';
-const NEWS='<h4>存檔</h4><ul><li>遊戲有自己的新網址了，舊進度可以帶過去。</li><li>每 10 秒存檔一次，左下角會有提示。</li><li>多留一份備份，存檔壞掉會自動拿回來。</li><li>同時開兩個分頁，不會再互相蓋掉進度。</li><li>設定裡可以看到存檔狀態。</li><li>從 LINE 打開時，會自動換到手機瀏覽器。</li></ul><h4>戰鬥</h4><ul><li>新增省電掛機：畫面全黑，角色繼續練功。</li><li>進遊戲時不會自動戰鬥，按鈕上方有提示。</li><li>死亡或傳送回宗門後，自動戰鬥會停止。</li><li>妖獸血條旁邊顯示五行符號。</li><li>技能頁新增五行相生相剋說明。</li><li>宗門的妖獸變弱，新手更好上手。</li><li>精英妖獸的數量減少。</li><li>每種妖獸有固定的屬性，不再隨機。</li><li>電腦版可以用滑鼠點地板移動。</li><li>宗門的煉器可以用仙玉抽裝備。</li></ul><h4>背包</h4><ul><li>雜貨商可以多選，一次賣出很多件。</li><li>丹藥改放在背包，可以疊加。</li><li>快捷鍵改成三格，可以自己放消耗品。</li><li>新增歸宗符，可以回宗門，每人送 3 張。</li><li>重置技能、屬性和擴充背包，暫時免費。</li><li>仙玉最多存 99，簽到畫面看得到數量。</li><li>背包滿了，左下角會提醒。</li><li>賣裝備改成找宗門的雜貨商。</li></ul><h4>其他</h4><ul><li>新增英文版，設定裡可以換語言。</li><li>修正片頭有時沒有聲音。</li><li>左下角新增贊助和意見按鈕。</li><li>公告、贊助、意見視窗換上新外框。</li><li>贊助開放 Ko-fi，歐付寶審核中。</li><li>修正精英腳下的圈圈蓋住妖獸。</li><li>視窗的關閉鈕統一成紅色 ✕。</li></ul>';
+const NEWS='<h4>存檔</h4><ul><li>遊戲有自己的新網址了，舊進度可以帶過去。</li><li>每 10 秒存檔一次，左下角會有提示。</li><li>多留一份備份，存檔壞掉會自動拿回來。</li><li>同時開兩個分頁，不會再互相蓋掉進度。</li><li>設定裡可以看到存檔狀態。</li><li>從 LINE 打開時，會自動換到手機瀏覽器。</li></ul><h4>戰鬥</h4><ul><li>新增省電掛機：畫面全黑，角色繼續練功。</li><li>進遊戲時不會自動戰鬥，按鈕上方有提示。</li><li>死亡或傳送回宗門後，自動戰鬥會停止。</li><li>妖獸血條旁邊顯示五行符號。</li><li>技能頁新增五行相生相剋說明。</li><li>所有妖獸變弱，掛機比較不會死。</li><li>修為提升加快，突破素材和頭目也更快拿到。</li><li>精英妖獸的數量減少。</li><li>每種妖獸有固定的屬性，不再隨機。</li><li>電腦版可以用滑鼠點地板移動。</li><li>宗門的煉器可以用仙玉抽裝備。</li><li>左邊的任務框會列出全部突破素材和修為。</li></ul><h4>背包</h4><ul><li>雜貨商可以多選，一次賣出很多件。</li><li>丹藥改放在背包，可以疊加。</li><li>快捷鍵改成三格，可以自己放消耗品。</li><li>新增歸宗符，可以回宗門，每人送 3 張。</li><li>重置技能、屬性和擴充背包，暫時免費。</li><li>仙玉最多存 99，簽到畫面看得到數量。</li><li>背包滿了，左下角會提醒。</li><li>裝備暫時沒有需求，拿到就能穿。</li><li>賣裝備改成找宗門的雜貨商。</li></ul><h4>其他</h4><ul><li>新增英文版，設定裡可以換語言。</li><li>修正片頭有時沒有聲音。</li><li>左下角新增贊助和意見按鈕。</li><li>公告、贊助、意見視窗換上新外框。</li><li>贊助開放 Ko-fi，歐付寶審核中。</li><li>修正精英腳下的圈圈蓋住妖獸。</li><li>視窗的關閉鈕統一成紅色 ✕。</li></ul>';
 if((ANN||NEWS)&&!tabOff){annN=$('pop').classList.contains('show')?$('popb').innerHTML:null;pop(`<div class="foxW annW${NEWS?' newsW':''}"><div class="fxH">公告</div><div class="fxT">${ANN?`<p>${ANN.replace(/\n/g,"<br>")}</p>`:''}${NEWS?`<div class="nws"><h3>更新內容</h3>${NEWS}</div>`:''}</div>${NEWS?'<i class="nwMore">▼</i>':''}<div class="fxB"><button class="rx" data-act="annOk">關閉</button></div></div>`);
 const T=document.querySelector('.newsW .fxT');if(T){const f=()=>{const m=document.querySelector('.nwMore');if(m)m.style.display=T.scrollTop+T.clientHeight>=T.scrollHeight-6?'none':''};T.addEventListener('scroll',f,{passive:true});f()}}
 function annOk(){const h=annN;annN=undefined;if(!h){closePop();return}pop(h);if(!S.started&&!canSave()&&$('noSave'))$('noSave').innerHTML=noSaveH()}
@@ -2865,7 +2872,7 @@ function frame(now){
   if(dirty.all)drawPortrait(hpc);
   if(dirty.all||dirty.ui){renderSlots();if(panel&&!$('pop').classList.contains('show'))renderPanel();dirty.all=dirty.ui=0}
   tipTick();
-  if(uiT>1){uiT=0;navDots();if(!tabOff){bqNotice();bagNotice()}if(panel&&(panel==='char'||panel==='quest'||panel==='achv')&&!$('pop').classList.contains('show')&&!(document.activeElement&&$('pbody').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))renderPanel();if(S.pot)$('qsHp').lastElementChild.textContent=S.pot[S.qsHp]||0,$('qsMp').lastElementChild.textContent=S.pot[S.qsMp]||0,$('qsEx').lastElementChild.textContent=S.pot[S.qsEx]||0}
+  if(uiT>1){uiT=0;navDots();if(S.started&&W.dead<=0)fitGear();if(!tabOff){bqNotice();bagNotice()}if(panel&&(panel==='char'||panel==='quest'||panel==='achv')&&!$('pop').classList.contains('show')&&!(document.activeElement&&$('pbody').contains(document.activeElement)&&document.activeElement.tagName==='INPUT'))renderPanel();if(S.pot)$('qsHp').lastElementChild.textContent=S.pot[S.qsHp]||0,$('qsMp').lastElementChild.textContent=S.pot[S.qsMp]||0,$('qsEx').lastElementChild.textContent=S.pot[S.qsEx]||0}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
