@@ -2830,7 +2830,7 @@ const v=L.getItem(K+'src');if(once('from-'+v,'來源：'+v,'from','1'))return;
 if(v!=='old'){const f=L.getItem(K+'first'),w=twd(n);if(!f)L.setItem(K+'first',w);else if(act===w){const g=Math.round((Date.parse(w)-Date.parse(f))/864e5);if(g===1&&once('back-1','隔天有回來','b1','1')||g===7&&once('back-7','第 7 天有回來','b7','1'))return}}
 for(const[p,t]of goals())if(once(p,t,'g_'+p,'1'))return;
 if(!counted)return send('play-count','遊玩次數',()=>{counted=true});
-if(ms>=6e5)send('play-10min','遊玩時間（1 次＝10 分鐘）',()=>L.setItem(K+'ms',Math.max(0,(+L.getItem(K+'ms')||0)-6e5)))}catch(e){}};
+if(ms>=6e4)send('play-1min','遊玩時間（1 次＝1 分鐘）',()=>L.setItem(K+'ms',Math.max(0,(+L.getItem(K+'ms')||0)-6e4)))}catch(e){}};
 setInterval(tick,1500)}catch(e){}})(); /* 統計出錯也不能影響遊戲 */
 let mvO=null;
 async function mvIn(){const m=/^#m=([zp][\w-]+)$/.exec(location.hash);if(!m||FRAMED)return;history.replaceState(null,'',location.pathname+location.search);

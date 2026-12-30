@@ -87,7 +87,7 @@ a{color:#8fd3b8}
 const $=i=>document.getElementById(i),KEY='pangcat_stats_key',API='https://pangcatworkshop.goatcounter.com/api/v0/stats/hits';
 const DAY=864e5,TZ=8*36e5,ymd=t=>new Date(t+TZ).toISOString().slice(0,10); // 一律用台灣時間分日
 const md=d=>+d.slice(5,7)+'/'+ +d.slice(8);
-const dur=n=>{const m=n*10;return m<60?m+' 分':m>=600?Math.round(m/60).toLocaleString('zh-TW')+' 小時':(m%60?Math.floor(m/60)+' 小時 '+m%60+' 分':m/60+' 小時')};
+const dur=m=>{return m<60?m+' 分':m>=6000?Math.round(m/60).toLocaleString('zh-TW')+' 小時':(m%60?Math.floor(m/60)+' 小時 '+m%60+' 分':m/60+' 小時')};
 let key='';try{key=localStorage.getItem(KEY)||''}catch(e){}
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 function screen(){$('login').hidden=!!key;$('view').hidden=true;$('re').hidden=!key}
@@ -104,11 +104,11 @@ async function load(){
 }
 function draw(j){
   const D={},T={};for(const h of j.hits||[]){T[h.path]=h.count;D[h.path]={};for(const s of h.stats||[])D[h.path][s.day]=s.daily}
-  const now=Date.now(),t=ymd(now),v=(p,d)=>(D[p]||{})[d]||0,sum=p=>T[p]||0,f=n=>n.toLocaleString('zh-TW');
+  const now=Date.now(),t=ymd(now),v=(p,d)=>(D[p]||{})[d]||0,sum=p=>T[p]||0,mins=g=>g('play-1min')+g('play-10min')*10/* 12/30 中午前的舊版 1 次＝10 分鐘 */,f=n=>n.toLocaleString('zh-TW');
   $('now').textContent=f(v('play-today',t));
   $('cmp').textContent=t>'2026-12-30'?'昨天 '+f(v('play-today',ymd(now-DAY)))+' 人':'今天是第一天記錄';
   $('sum').innerHTML='';
-  for(const[n,a,b]of[['玩過的人',f(v('play-today',t)),f(sum('new-player'))],['遊玩次數',f(v('play-count',t)),f(sum('play-count'))],['遊玩時間',dur(v('play-10min',t)),dur(sum('play-10min'))],['打開遊戲頁的人',f(v('visit-today',t)),f(sum('visit-new'))]]){
+  for(const[n,a,b]of[['玩過的人',f(v('play-today',t)),f(sum('new-player'))],['遊玩次數',f(v('play-count',t)),f(sum('play-count'))],['遊玩時間',dur(mins(p=>v(p,t))),dur(mins(sum))],['打開遊戲頁的人',f(v('visit-today',t)),f(sum('visit-new'))]]){
     const r=$('sum').insertRow();[n,a,b].forEach((x,i)=>{const c=document.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=x;r.append(c)})}
   const ds=[...Array(14)].map((_,i)=>ymd(now-(13-i)*DAY)),mx=Math.max(1,...ds.map(d=>v('play-today',d)));
   $('a0').textContent=md(ds[0]);$('bars').innerHTML='';
@@ -116,7 +116,7 @@ function draw(j){
   for(const d of ds){const n=v('play-today',d),b=document.createElement('button'),i=document.createElement('i');b.type='button';
     b.setAttribute('aria-label',md(d)+'：'+(d<'2026-12-30'?'還沒開始記錄':f(n)+' 人'));i.style.height=n?Math.max(4,n/mx*100)+'%':'0';b.append(i);b.onclick=b.onmouseenter=()=>pick(b);$('bars').append(b)}
   pick($('bars').lastChild);
-  $('days').innerHTML='';for(const d of ds.slice().reverse()){if(d<'2026-12-30')continue;const r=$('days').insertRow();[md(d),f(v('play-today',d)),f(v('play-count',d)),dur(v('play-10min',d))].forEach(x=>r.insertCell().textContent=x)}
+  $('days').innerHTML='';for(const d of ds.slice().reverse()){if(d<'2026-12-30')continue;const r=$('days').insertRow();[md(d),f(v('play-today',d)),f(v('play-count',d)),dur(mins(p=>v(p,d)))].forEach(x=>r.insertCell().textContent=x)}
   // 橫條：[名稱,人數,分母]；分母是 0 就不寫百分比
   const rows=(id,a,none)=>{const e=$(id);e.innerHTML='';if(none&&!a.some(x=>x[1])){const p=document.createElement('p');p.className='none';p.textContent=none;e.append(p);return}
     const m=Math.max(1,...a.map(x=>x[2]||x[1]));for(const[n,c,b]of a){const w=document.createElement('div'),l=document.createElement('span'),k=document.createElement('span'),i=document.createElement('i'),v=document.createElement('span');w.className='row';l.textContent=n;i.style.width=c?Math.max(1,Math.min(100,c/(b||m)*100))+'%':'0';k.append(i);v.textContent=f(c)+' 人';if(b){const q=document.createElement('em');q.textContent=Math.round(c/b*100)+'%';v.append(q)}w.append(l,k,v);e.append(w)}};
