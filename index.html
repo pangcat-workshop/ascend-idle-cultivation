@@ -537,7 +537,7 @@ h4{padding-bottom:10px;background:url(ui/v4/F8mid.png) center bottom/auto 9px no
 .en .toast{white-space:normal;width:max-content;max-width:min(330px,86%);text-align:center;box-sizing:border-box}
 .en #mini #mmName{font-size:9px;letter-spacing:0}
 </style>
-<script src="lang_en.js?v=12"></script>
+<script src="lang_en.js?v=13"></script>
 <script>
 /* ================= 語言 ================= */
 (function(){const KEY='xiuxian_lang',HAN=/[\u3400-\u9fff]/,FW=/[\u3400-\u9fff，。：（）「」、！？；＋％～]/,SAVE='xiuxian_portrait_v1';
@@ -1995,14 +1995,16 @@ function dkAccept(){checkDay();if(S.daily.on||S.daily.n>=DK.max)return;S.daily.o
 function dkClaim(){checkDay();const d=S.daily;if(!d.on||d.k<DK.need)return;d.n++;d.k=0;d.on=d.n<DK.max?1:0;const g=addJade(DK.jade);__snd('coin');toast(jadeMsg(g)+(d.on?'，已接下一次':'，今天的除妖都完成了'));dirty.ui=1}
 function dkCard(npc){checkDay();const d=S.daily,done=d.n>=DK.max;return `<div class="nhd" style="margin-top:10px"><span class="gold">每日除妖</span><span class="note">今日 ${d.n}/${DK.max}</span></div><div class="lst"><div><span>擊敗 ${DK.need} 隻妖獸<br><span class="note">${done?'明天再來':d.on?'進度 '+d.k+'/'+DK.need:'獎勵仙玉 '+DK.jade}</span></span>${done?'<span class="mute">已完成</span>':d.on?`<button ${d.k>=DK.need?'class="pri"':'disabled'} data-act="dkClaim">領仙玉 ${DK.jade}</button>`:npc?'<button class="pri" data-act="dkAcc">接任務</button>':'<span class="mute">找掌門接</span>'}</div></div>`}
 /* 任務框 */
-function hudQuest(){
+const bossLine=b=>S.mk[MAP.sub]>=BOSS_NEED?`-${MONN[b]} 已現身`:`-再打 ${BOSS_NEED-(S.mk[MAP.sub]||0)} 隻出現${MONN[b]}`;
+function hudQuest(){const h=hudQuest0(),b=MAP.sub&&mapBoss(MAP.sub);if(!b||!bossCounts(b))return h;const x=bossLine(b);return h.includes(x)?h:h+`<span class="bql"><span>${x}</span></span>`}
+function hudQuest0(){
   const q=QUESTS[S.q.i],p=qProg();if(q&&(S.q.done||!bqDef()))return `<b>${q.n}</b>${S.q.done?'<span class="jade">完成！點此領取獎勵</span>':`-進度：${Math.max(0,p[0])}/${p[1]}`}`;
   if(S.end)return '<b>試玩圓滿</b>第二章敬請期待';
   if(!bqDef())return `<b>修煉</b>-修煉到${REALMS[realmOf(S.L)]}後期`;
   if(!bqOn())return `<b>${bqNext(S.L)}</b><span class="jade">回宗門找掌門接任務</span>`;
   if(canBreak())return `<b>${bqNext(S.L)}</b><span class="jade">可以突破了！</span>`;
   const here=MAP.sub&&mapBoss(MAP.sub);
-  return `<b>${bqNext(S.L)}</b><span class="bql">`+bqDef().m.map(a=>{const g=bqGot(a[0]),ok=g>=a[1];return `<span${ok?' class="ok"':''}>${!ok&&a[2]===here?`-${MONN[here]} ${S.mk[MAP.sub]>=BOSS_NEED?'已現身':(S.mk[MAP.sub]||0)+'/'+BOSS_NEED}`:`-${a[0]} ${g}/${a[1]}`}</span>`}).join('')+(x=>`<span${x>99?' class="ok"':''}>-修為 ${x}%</span>`)(Math.min(100,Math.floor(S.exp/expNeed(S.L)*100)))+'</span>'}
+  return `<b>${bqNext(S.L)}</b><span class="bql">`+bqDef().m.map(a=>{const g=bqGot(a[0]),ok=g>=a[1];return `<span${ok?' class="ok"':''}>${!ok&&a[2]===here?bossLine(here):`-${a[0]} ${g}/${a[1]}`}</span>`}).join('')+(x=>`<span${x>99?' class="ok"':''}>-修為 ${x}%</span>`)(Math.min(100,Math.floor(S.exp/expNeed(S.L)*100)))+'</span>'}
 /* 大地圖上方的頭目進度 */
 function mapNote(){const b=MAP.sub&&mapBoss(MAP.sub);if(MAP===__BAMBOO4)return `翁仲沉睡在石像裡，今日還能喚醒 ${sumLeft()} 次`;if(!b)return '點右下角按鈕可以放大、縮小';
   return !bossCounts(b)?`${MONN[b]}：接到需要牠的突破任務後開始計算`:bossDue()?`${MONN[b]} 已經現身`:`${MONN[b]}：再擊殺 ${BOSS_NEED-(S.mk[MAP.sub]||0)} 隻妖獸就會現身`}
